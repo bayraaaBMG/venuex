@@ -1,0 +1,41 @@
+/* Geologica (SIL OFL 1.1). Өөрийн сервэрээс, зөвхөн шаардлагатай гурван дэд багц. */
+@font-face {
+  font-family: 'Geologica Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/geologica/files/geologica-cyrillic-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4;
+}
+@font-face {
+  font-family: 'Geologica Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/geologica/files/geologica-cyrillic-wght-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Geologica Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+/* Хэмжээг нь Geologica-тай тааруулсан түр фонт: үндсэн фонт ирэхэд текст үсрэхгүй (CLS). */
+@font-face {
+  font-family: 'Geologica Fallback';
+  font-weight: 100 549;
+  src: local('Arial'), local('Roboto');
+  size-adjust: 105.3%;
+  ascent-override: 93.1%;
+  descent-override: 26.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geologica Fallback';
+  font-weight: 550 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 102.3%;
+  ascent-override: 95.8%;
+  descent-override: 27.4%;
+  line-gap-override: 0%;
+}

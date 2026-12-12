@@ -1,0 +1,3777 @@
+{
+ "osmDate": "2026-12-12",
+ "regions": [
+  "Архангай",
+  "Баян-Өлгий",
+  "Баянхонгор",
+  "Булган",
+  "Говь-Алтай",
+  "Говьсүмбэр",
+  "Дархан-Уул",
+  "Дорноговь",
+  "Дорнод",
+  "Дундговь",
+  "Завхан",
+  "Орхон",
+  "Өвөрхангай",
+  "Өмнөговь",
+  "Сүхбаатар",
+  "Сэлэнгэ",
+  "Төв",
+  "Увс",
+  "Улаанбаатар",
+  "Ховд",
+  "Хөвсгөл",
+  "Хэнтий"
+ ],
+ "districts": [
+  "Багануур",
+  "Багахангай",
+  "Баянгол",
+  "Баянзүрх",
+  "Налайх",
+  "Сонгинохайрхан",
+  "Сүхбаатар",
+  "Хан-Уул",
+  "Чингэлтэй"
+ ],
+ "venues": [
+  {
+   "id": "tuv-tsengeldekh",
+   "legacyId": 0,
+   "name": "Төв цэнгэлдэх хүрээлэн",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "stadium",
+   "osmRef": "way/108195289",
+   "osmName": "Төв цэнгэлдэх хүрээлэн",
+   "district": "Хан-Уул",
+   "location": {
+    "value": {
+     "lat": 47.90217,
+     "lng": 106.9163
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "capacity": {
+    "value": 12500,
+    "source": "wikipedia-stadium",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-13"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "aic-steppe-arena",
+   "legacyId": 1,
+   "name": "AIC Steppe Arena",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "steppe",
+   "osmRef": "way/904727718",
+   "osmName": "AIC Steppe Arena",
+   "district": "Хан-Уул",
+   "location": {
+    "value": {
+     "lat": 47.84753,
+     "lng": 106.79326
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "capacity": {
+    "value": 2600,
+    "source": "steppe-about",
+    "status": "OFFICIAL",
+    "note": "Бусад эх сурвалжид 3,600 гэсэн зөрүүтэй тоо бий. Албан сайтын тоог авав.",
+    "checkedAt": "2026-12-13"
+   },
+   "address": {
+    "value": "Хан-Уул дүүрэг, 8-р хороо, Архивчдын гудамж-761",
+    "source": "steppe-about",
+    "status": "OFFICIAL",
+    "checkedAt": "2026-12-13"
+   },
+   "phone": {
+    "value": "+976 7777 1666",
+    "source": "steppe-about",
+    "status": "OFFICIAL",
+    "checkedAt": "2026-12-13"
+   },
+   "email": {
+    "value": "info@aicsteppearena.mn",
+    "source": "steppe-about",
+    "status": "OFFICIAL",
+    "checkedAt": "2026-12-13"
+   },
+   "website": {
+    "value": "https://www.steppearena.mn/",
+    "source": "steppe-about",
+    "status": "OFFICIAL",
+    "checkedAt": "2026-12-13"
+   },
+   "layoutId": "ice-arena"
+  },
+  {
+   "id": "ug-arena",
+   "legacyId": 2,
+   "name": "UG Arena",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "ticket",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "asa-arena",
+   "legacyId": 3,
+   "name": "ASA Arena",
+   "category": "concert",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ticket",
+   "osmRef": "way/344181085",
+   "osmName": "Аса Арена",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91197,
+     "lng": 106.90726
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "concert"
+  },
+  {
+   "id": "buyant-ukhaa",
+   "legacyId": 4,
+   "name": "Буянт-Ухаа спортын ордон",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "culture",
+   "osmRef": "node/2268098595",
+   "osmName": "Буянт-Ухаа Спорт Цогцолбор",
+   "district": "Хан-Уул",
+   "location": {
+    "value": {
+     "lat": 47.85444,
+     "lng": 106.78497
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "capacity": {
+    "value": 5045,
+    "source": "wikipedia-buyant",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-13"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "sportiin-tuv-ordon",
+   "legacyId": 5,
+   "name": "Спортын төв ордон",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ub",
+   "osmRef": "relation/2126611",
+   "osmName": "Спортын төв ордон",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.92038,
+     "lng": 106.92434
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "bukhiin-urguu",
+   "legacyId": 6,
+   "name": "Монгол бөхийн өргөө",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ub",
+   "osmRef": "way/134370652",
+   "osmName": "Бөхийн Өргөө",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.91785,
+     "lng": 106.93528
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "capacity": {
+    "value": 2500,
+    "source": "wikipedia-bukh",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-13"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "ulaanbaatar-teatr",
+   "legacyId": 7,
+   "name": "Улаанбаатар театр",
+   "category": "theatre",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "ticket",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "duuri-bujgiin-teatr",
+   "legacyId": 8,
+   "name": "Улсын дуурь бүжгийн эрдмийн театр",
+   "category": "theatre",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "way/220892826",
+   "osmName": "Улсын дуурь бүжгийн эрдмийн театр",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91863,
+     "lng": 106.91986
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "limited",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "dramiin-teatr",
+   "legacyId": 9,
+   "name": "Улсын драмын эрдмийн театр",
+   "category": "theatre",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "way/388105059",
+   "osmName": "Улсын драмын Эрдмийн театр",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91462,
+     "lng": 106.91426
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "yes",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "khuukheldein-teatr",
+   "legacyId": 10,
+   "name": "Улсын хүүхэлдэйн театр",
+   "category": "theatre",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "node/5881518694",
+   "osmName": "Улсын Хүүхэлдэйн театр",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91463,
+     "lng": 106.91467
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "undesnii-urlagiin-ikh-teatr",
+   "legacyId": 11,
+   "name": "Үндэсний урлагийн их театр",
+   "category": "theatre",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "ministry",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "soyoliin-tuv-urguu",
+   "legacyId": 12,
+   "name": "Соёлын төв өргөө",
+   "category": "concert",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "ticket",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "concert"
+  },
+  {
+   "id": "ulaanbaatar-palas",
+   "legacyId": 13,
+   "name": "Улаанбаатар Палас",
+   "category": "concert",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "loca",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "concert"
+  },
+  {
+   "id": "khuukhdiin-ordon",
+   "legacyId": 14,
+   "name": "Монголын хүүхдийн ордон",
+   "category": "culture",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "ub",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "rtsnk",
+   "legacyId": 15,
+   "name": "Оросын шинжлэх ухаан, соёлын төв (РЦНК)",
+   "category": "theatre",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "ub",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "urguu-kino",
+   "legacyId": 16,
+   "name": "Өргөө кинотеатр",
+   "category": "cinema",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ub",
+   "osmRef": "way/155447732",
+   "osmName": "Өргөө Кино Театр",
+   "district": "Баянгол",
+   "location": {
+    "value": {
+     "lat": 47.92352,
+     "lng": 106.87492
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "website": {
+    "value": "https://www.urgoo.mn/",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "tengis-kino",
+   "legacyId": 17,
+   "name": "Тэнгис кинотеатр",
+   "category": "cinema",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ub",
+   "osmRef": "way/129230047",
+   "osmName": "Тэнгис кино театр",
+   "district": "Чингэлтэй",
+   "location": {
+    "value": {
+     "lat": 47.92281,
+     "lng": 106.90449
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "yes",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "chinggis-khaan-muzei",
+   "legacyId": 18,
+   "name": "Чингис хаан үндэсний музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "way/906834907",
+   "osmName": "Чингис хаан Үндэсний музей",
+   "district": "Чингэлтэй",
+   "location": {
+    "value": {
+     "lat": 47.92268,
+     "lng": 106.91488
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "website": {
+    "value": "https://chinggismuseum.com/",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "undesnii-muzei",
+   "legacyId": 19,
+   "name": "Монголын үндэсний музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "way/155433850",
+   "osmName": "Монголын үндэсний түүхийн музей",
+   "district": "Чингэлтэй",
+   "location": {
+    "value": {
+     "lat": 47.92084,
+     "lng": 106.91535
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "website": {
+    "value": "https://nationalmuseum.mn/",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "limited",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "bogd-khaanii-ordon",
+   "legacyId": 20,
+   "name": "Богд хааны ордон музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "way/394198638",
+   "osmName": "Богд хааны ордон музей",
+   "district": "Хан-Уул",
+   "location": {
+    "value": {
+     "lat": 47.89742,
+     "lng": 106.90695
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "website": {
+    "value": "https://bogdkhaanpalacemuseum.com/",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "choijin-lam",
+   "legacyId": 21,
+   "name": "Чойжин ламын сүм музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "way/443874629",
+   "osmName": "Чойжин ламын сүм музей",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91507,
+     "lng": 106.9183
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "website": {
+    "value": "https://www.templemuseum.mn/",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "no",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "baigaliin-tuukhiin-muzei",
+   "legacyId": 22,
+   "name": "Байгалийн түүхийн музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "way/129230039",
+   "osmName": "Байгалийн Түүхийн Музей",
+   "district": "Чингэлтэй",
+   "location": {
+    "value": {
+     "lat": 47.92343,
+     "lng": 106.90583
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "teatriin-muzei",
+   "legacyId": 23,
+   "name": "Монголын театрын музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "node/2531717704",
+   "osmName": "монголын театрын музей",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91984,
+     "lng": 106.92005
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "uran-zurgiin-galerei",
+   "legacyId": 24,
+   "name": "Монголын уран зургийн галерей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "node/2317211950",
+   "osmName": "Уран зургийн галлерей",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91961,
+     "lng": 106.92123
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "naash-ir",
+   "legacyId": 25,
+   "name": "НААШ ИР тоглоомын төв",
+   "category": "entertainment",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "ticket",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": null
+  },
+  {
+   "id": "arkhangai-muzei",
+   "legacyId": 26,
+   "name": "Архангай аймгийн музей",
+   "category": "museum",
+   "region": "Архангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "museum",
+   "osmRef": "node/884302796",
+   "osmName": "Arkhangai Aimag Museum",
+   "location": {
+    "value": {
+     "lat": 47.4807,
+     "lng": 101.45221
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "bayankhongor-muzei",
+   "legacyId": 27,
+   "name": "Баянхонгор аймгийн музей",
+   "category": "museum",
+   "region": "Баянхонгор",
+   "listing": {
+    "source": "museum",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "danzanravjaa-muzei",
+   "legacyId": 28,
+   "name": "Данзанравжаагийн музей",
+   "category": "museum",
+   "region": "Дорноговь",
+   "listing": {
+    "source": "museum",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "dornod-muzei",
+   "legacyId": 29,
+   "name": "Дорнод аймгийн музей",
+   "category": "museum",
+   "region": "Дорнод",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "museum",
+   "osmRef": "way/437579472",
+   "osmName": "Аймгийн музей",
+   "location": {
+    "value": {
+     "lat": 48.05902,
+     "lng": 114.48863
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "dundgovi-muzei",
+   "legacyId": 30,
+   "name": "Дундговь аймгийн музей",
+   "category": "museum",
+   "region": "Дундговь",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "museum",
+   "osmRef": "way/200073344",
+   "osmName": "Дундговь Аймгийн Музей",
+   "location": {
+    "value": {
+     "lat": 45.76795,
+     "lng": 106.27364
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "tuv-aimgiin-muzei",
+   "legacyId": 31,
+   "name": "Төв аймгийн музей",
+   "category": "museum",
+   "region": "Төв",
+   "listing": {
+    "source": "tuv",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "mongol-tuurgatan",
+   "legacyId": 32,
+   "name": "Монгол туургатан театр",
+   "category": "theatre",
+   "region": "Төв",
+   "listing": {
+    "source": "tuv",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "kharkhorum-muzei",
+   "legacyId": 33,
+   "name": "Хархорум музей",
+   "category": "museum",
+   "region": "Өвөрхангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "way/194109784",
+   "osmName": "Kharakhorum Museum",
+   "location": {
+    "value": {
+     "lat": 47.19523,
+     "lng": 102.83915
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "khushuu-tsaidam",
+   "legacyId": 34,
+   "name": "Хөшөө Цайдам музей",
+   "category": "museum",
+   "region": "Архангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "hintSource": "ministry",
+   "osmRef": "node/6580819186",
+   "osmName": "Khushuu Tsaidam",
+   "location": {
+    "value": {
+     "lat": 47.56106,
+     "lng": 102.84112
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "khentii-muzei",
+   "legacyId": 35,
+   "name": "Хэнтий аймгийн музей",
+   "category": "museum",
+   "region": "Хэнтий",
+   "listing": {
+    "source": "museum",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "mongoliin-tumur-zamiin-tuukhiin-muzei",
+   "name": "Монголын төмөр замын түүхийн музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/478559821",
+   "osmName": "Монголын төмөр замын түүхийн музей",
+   "district": "Баянгол",
+   "location": {
+    "value": {
+     "lat": 47.90811,
+     "lng": 106.90893
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "zaluuchuud-teatr",
+   "name": "Залуучууд театр",
+   "category": "theatre",
+   "region": "Дархан-Уул",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/225053495",
+   "osmName": "Залуучууд театр",
+   "location": {
+    "value": {
+     "lat": 49.46366,
+     "lng": 105.95732
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "soyombo-kinoteatr",
+   "name": "Соёмбо кинотеатр",
+   "category": "cinema",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/2279487122",
+   "osmName": "Соёмбо Кино Театр",
+   "district": "Сонгинохайрхан",
+   "location": {
+    "value": {
+     "lat": 47.91286,
+     "lng": 106.84463
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "bulgan-aimgiin-tuukhiin-muzei",
+   "name": "Булган аймгийн түүхийн музей",
+   "category": "museum",
+   "region": "Булган",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/2314549032",
+   "osmName": "National Historical Museum",
+   "location": {
+    "value": {
+     "lat": 48.81336,
+     "lng": 103.53356
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "bukhiin-urguu-uvs",
+   "name": "Бөхийн өргөө (Увс)",
+   "category": "sport",
+   "region": "Увс",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/2322722132",
+   "osmName": "Бөхийн өргөө",
+   "location": {
+    "value": {
+     "lat": 49.97676,
+     "lng": 92.07455
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "soyoliin-tuv-khentii",
+   "name": "Соёлын төв (Хэнтий)",
+   "category": "culture",
+   "region": "Хэнтий",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/2337700069",
+   "osmName": "Соёлын төв",
+   "location": {
+    "value": {
+     "lat": 48.61636,
+     "lng": 110.60711
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "ulsiin-filarmoni",
+   "name": "Улсын филармони",
+   "category": "concert",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/2490707650",
+   "osmName": "Улсын филармони",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91953,
+     "lng": 106.92005
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "concert"
+  },
+  {
+   "id": "urguu-ii-kinoteatr",
+   "name": "Өргөө II кинотеатр",
+   "category": "cinema",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/2492506137",
+   "osmName": "Өргөө II",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.92184,
+     "lng": 106.92237
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "limited",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "odon-oron-sudlaliin-muzei",
+   "name": "Одон орон судлалын музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3894589438",
+   "osmName": "Одон орон судлалын музей",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.92086,
+     "lng": 106.95413
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "gegeenten-kinoteatr",
+   "name": "Гэгээнтэн кинотеатр",
+   "category": "cinema",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3894640464",
+   "osmName": "Гэгээнтэн",
+   "district": "Хан-Уул",
+   "location": {
+    "value": {
+     "lat": 47.89765,
+     "lng": 106.9089
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "kinoteatr",
+   "name": "Кинотеатр",
+   "category": "cinema",
+   "region": "Ховд",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3900927040",
+   "osmName": "Кино театр",
+   "location": {
+    "value": {
+     "lat": 48.00117,
+     "lng": 91.63394
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "sportiin-ordon-khovd",
+   "name": "Спортын ордон (Ховд)",
+   "category": "sport",
+   "region": "Ховд",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3900916697",
+   "osmName": "Спортын ордон",
+   "location": {
+    "value": {
+     "lat": 48.00001,
+     "lng": 91.63378
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "borjigin-uv-muzei",
+   "name": "Боржигин өв музей",
+   "category": "museum",
+   "region": "Говьсүмбэр",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3910634657",
+   "osmName": "Боржигин өв музей",
+   "location": {
+    "value": {
+     "lat": 46.35462,
+     "lng": 108.36834
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "borjigin-duu-bujgiin-chuulga",
+   "name": "Боржигин дуу бүжгийн чуулга",
+   "category": "culture",
+   "region": "Говьсүмбэр",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3910649696",
+   "osmName": "Дуу бүжгийн Боржигин чуулга",
+   "location": {
+    "value": {
+     "lat": 46.35528,
+     "lng": 108.36895
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "sportiin-ordon-govisumber",
+   "name": "Спортын ордон (Говьсүмбэр)",
+   "category": "sport",
+   "region": "Говьсүмбэр",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3910652443",
+   "osmName": "Спортын ордон",
+   "location": {
+    "value": {
+     "lat": 46.35517,
+     "lng": 108.36905
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "tumur-zamiin-soyoliin-tuv-ordon",
+   "name": "Төмөр замын соёлын төв ордон",
+   "category": "culture",
+   "region": "Говьсүмбэр",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3911063961",
+   "osmName": "Төмөр замын соёлын төв ордон",
+   "location": {
+    "value": {
+     "lat": 46.36038,
+     "lng": 108.36363
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "tumur-zamiin-duu-bujgiin-chuulga",
+   "name": "Төмөр замын дуу бүжгийн чуулга",
+   "category": "concert",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3893538021",
+   "osmName": "Төмөр Замын Дуу Бүжгийн Чуулга",
+   "district": "Баянгол",
+   "location": {
+    "value": {
+     "lat": 47.91523,
+     "lng": 106.88201
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "concert"
+  },
+  {
+   "id": "tusgaar-togtnoliin-ordon",
+   "name": "Тусгаар тогтнолын ордон",
+   "category": "culture",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3931685857",
+   "osmName": "Тусгаар тогтнолын ордон",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91886,
+     "lng": 106.92163
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "yes",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "geologi-erdes-bayalgiin-muzei",
+   "name": "Геологи, эрдэс баялгийн музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/4293551589",
+   "osmName": "Museum of geology and mineral resources",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.92169,
+     "lng": 106.92468
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "icinema",
+   "name": "iCinema",
+   "category": "cinema",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/4424523795",
+   "osmName": "Icinema",
+   "district": "Чингэлтэй",
+   "location": {
+    "value": {
+     "lat": 47.91715,
+     "lng": 106.90625
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "soyoliin-tuv-arkhangai",
+   "name": "Соёлын төв (Архангай)",
+   "category": "culture",
+   "region": "Архангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/4502513896",
+   "osmName": "Соёлын төв",
+   "location": {
+    "value": {
+     "lat": 47.5956,
+     "lng": 101.20783
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "selenge-aimgiin-muzei",
+   "name": "Сэлэнгэ аймгийн музей",
+   "category": "museum",
+   "region": "Сэлэнгэ",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/4504832231",
+   "osmName": "Аймака Сэлэнгэ",
+   "location": {
+    "value": {
+     "lat": 50.31934,
+     "lng": 106.49959
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "khadgaa-tsirk",
+   "name": "Хадгаа цирк",
+   "category": "entertainment",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/4565165789",
+   "osmName": "Хадгаа цирк",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.90269,
+     "lng": 106.94409
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "concert"
+  },
+  {
+   "id": "mongoliin-urchuudiin-evleliin-galerei",
+   "name": "Монголын Урчуудын эвлэлийн галерей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/4693499490",
+   "osmName": "Монголын Урчуудын Эвлэлийн Галерей",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91624,
+     "lng": 106.91642
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "dashchirev-baigali-tuukhiin-muzei",
+   "name": "Дашчирэв байгаль, түүхийн музей",
+   "category": "museum",
+   "region": "Баянхонгор",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/4873084421",
+   "osmName": "Дашчирэв - байгаль, туухийн музей",
+   "location": {
+    "value": {
+     "lat": 44.54612,
+     "lng": 99.27321
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "khunnu-kinoteatr",
+   "name": "Хүннү кинотеатр",
+   "category": "cinema",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/4919167621",
+   "osmName": "хүннү кино театр",
+   "district": "Хан-Уул",
+   "location": {
+    "value": {
+     "lat": 47.87902,
+     "lng": 106.85111
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "urguu-imax",
+   "name": "Өргөө IMAX",
+   "category": "cinema",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/5006215122",
+   "osmName": "Өргөө имакс",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.9137,
+     "lng": 106.92164
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "yes",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "play-mania",
+   "name": "Play Mania",
+   "category": "entertainment",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/5015490496",
+   "osmName": "Play Mania",
+   "district": "Чингэлтэй",
+   "location": {
+    "value": {
+     "lat": 47.91638,
+     "lng": 106.90528
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": null
+  },
+  {
+   "id": "kazakh-dramiin-teatr",
+   "name": "Казах драмын театр",
+   "category": "theatre",
+   "region": "Баян-Өлгий",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/5151506321",
+   "osmName": "Қазақ драма театр",
+   "location": {
+    "value": {
+     "lat": 48.96711,
+     "lng": 89.96674
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "khovd-aimgiin-tuv-muzei",
+   "name": "Ховд аймгийн төв музей",
+   "category": "museum",
+   "region": "Ховд",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/5700899521",
+   "osmName": "Ховд аймгийн төв музей",
+   "location": {
+    "value": {
+     "lat": 48.00677,
+     "lng": 91.64094
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "darkhan-uul-aimgiin-tuukhiin-muzei",
+   "name": "Дархан-Уул аймгийн түүхийн музей",
+   "category": "museum",
+   "region": "Дархан-Уул",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/5819670555",
+   "osmName": "Дархан-Уул аймгийн Түүхийн Музей",
+   "location": {
+    "value": {
+     "lat": 49.46067,
+     "lng": 105.96783
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "urguu-soyoliin-tuv",
+   "name": "Өргөө соёлын төв",
+   "category": "culture",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/6371761588",
+   "osmName": "Өргөө соёлын төв",
+   "district": "Багануур",
+   "location": {
+    "value": {
+     "lat": 47.7797,
+     "lng": 108.36812
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "mpm-event-hall",
+   "name": "MPM Event Hall",
+   "category": "event-hall",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/7847983627",
+   "osmName": "MPM Event Hall",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91322,
+     "lng": 106.92896
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "banquet"
+  },
+  {
+   "id": "erdmiin-zadgai-teatr",
+   "name": "Эрдмийн задгай театр",
+   "category": "theatre",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/8568506017",
+   "osmName": "Эрдмийн задгай театр",
+   "district": "Чингэлтэй",
+   "location": {
+    "value": {
+     "lat": 47.99796,
+     "lng": 106.89605
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "orkhon-muzei",
+   "name": "Орхон музей",
+   "category": "museum",
+   "region": "Орхон",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/10185817536",
+   "osmName": "Орхон Myзей",
+   "location": {
+    "value": {
+     "lat": 49.03232,
+     "lng": 104.05862
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "no",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "khugjim-bujgiin-teatr",
+   "name": "Хөгжим бүжгийн театр",
+   "category": "theatre",
+   "region": "Өмнөговь",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/11175762245",
+   "osmName": "Хөгжим бүжгийн театр",
+   "location": {
+    "value": {
+     "lat": 43.58483,
+     "lng": 104.42489
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "gan-zam-palas",
+   "name": "Ган зам палас",
+   "category": "concert",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/11253083130",
+   "osmName": "Ган Зам Палас",
+   "district": "Баянгол",
+   "location": {
+    "value": {
+     "lat": 47.91518,
+     "lng": 106.88509
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "concert"
+  },
+  {
+   "id": "zuunburen-sumiin-soyoliin-tuv",
+   "name": "Зүүнбүрэн сумын соёлын төв",
+   "category": "culture",
+   "region": "Сэлэнгэ",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/11361505861",
+   "osmName": "Соёлын төв - Зүүнбүрэн - Сэлэнгэ",
+   "location": {
+    "value": {
+     "lat": 50.07104,
+     "lng": 105.88189
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "cinema-next",
+   "name": "Cinema Next",
+   "category": "cinema",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/11659229458",
+   "osmName": "Cinema Next",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.91864,
+     "lng": 106.98825
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "yes",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "soyoliin-tuv-uvs",
+   "name": "Соёлын төв (Увс)",
+   "category": "culture",
+   "region": "Увс",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/12951709401",
+   "osmName": "Соёлын Төв",
+   "location": {
+    "value": {
+     "lat": 49.40204,
+     "lng": 94.25108
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "playx",
+   "name": "PlayX",
+   "category": "entertainment",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/13723896040",
+   "osmName": "PlayX",
+   "district": "Хан-Уул",
+   "location": {
+    "value": {
+     "lat": 47.89112,
+     "lng": 106.92195
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": null
+  },
+  {
+   "id": "lazer-game-center",
+   "name": "Лазер Game Center",
+   "category": "entertainment",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "node/3902479451",
+   "osmName": "лазер game center",
+   "district": "Сонгинохайрхан",
+   "location": {
+    "value": {
+     "lat": 47.91114,
+     "lng": 106.82187
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": null
+  },
+  {
+   "id": "khovd-aimgiin-teatr",
+   "name": "Ховд аймгийн театр",
+   "category": "theatre",
+   "region": "Ховд",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/169107696",
+   "osmName": "Ховд ?",
+   "location": {
+    "value": {
+     "lat": 48.00416,
+     "lng": 91.64282
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "erdenet-khungun-atletikiin-tsengeldekh-khureelen",
+   "name": "Эрдэнэт хөнгөн атлетикийн цэнгэлдэх хүрээлэн",
+   "category": "sport",
+   "region": "Орхон",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/178171214",
+   "osmName": "Эрдэнэт хөнгөн атлетикийн цэнгэлдэх хүрээлэн",
+   "location": {
+    "value": {
+     "lat": 49.02615,
+     "lng": 104.04941
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "mandalgovi-tsengeldekh-khureelen",
+   "name": "Мандалговь цэнгэлдэх хүрээлэн",
+   "category": "sport",
+   "region": "Дундговь",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/190249774",
+   "osmName": "MANDALGOVI STADION",
+   "location": {
+    "value": {
+     "lat": 45.7679,
+     "lng": 106.25648
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "undesnii-soyol-amraltiin-khureelen",
+   "name": "Үндэсний соёл амралтын хүрээлэн",
+   "category": "park",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/198678430",
+   "osmName": "Үндэсний Соёл амралтын хүрээлэн",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91014,
+     "lng": 106.92146
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "website": {
+    "value": "https://www.mypark.mn/",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "outdoor"
+  },
+  {
+   "id": "zanabazariin-durslekh-urlagiin-muzei",
+   "name": "Занабазарын дүрслэх урлагийн музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/219748545",
+   "osmName": "Занабазарын музей",
+   "district": "Чингэлтэй",
+   "location": {
+    "value": {
+     "lat": 47.92017,
+     "lng": 106.90967
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "limited",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "khuukhdiin-urlan-buteekh-tuv",
+   "name": "Хүүхдийн урлан бүтээх төв",
+   "category": "culture",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/219750741",
+   "osmName": "Хүүхдийн Урлан Бүтээх Төв",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.92684,
+     "lng": 106.91613
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "mongol-tsergiin-muzei",
+   "name": "Монгол цэргийн музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/219975222",
+   "osmName": "Монгол цэргийн музей",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.92247,
+     "lng": 106.95324
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "jukoviin-muzei",
+   "name": "Жуковын музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/219975812",
+   "osmName": "Жуковын Музей",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.91803,
+     "lng": 106.95305
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "oyuun-ukhaanii-muzei",
+   "name": "Оюун ухааны музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/220134428",
+   "osmName": "Оюун ухааны музей",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.91744,
+     "lng": 106.94186
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "website": {
+    "value": "https://www.iqmuseum.mn",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "tsengeldekh-khureelen-khentii",
+   "name": "Цэнгэлдэх хүрээлэн (Хэнтий)",
+   "category": "sport",
+   "region": "Хэнтий",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/220525604",
+   "osmName": "Цэнгэлдэх хүрээлэн",
+   "location": {
+    "value": {
+     "lat": 47.31615,
+     "lng": 110.65967
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "ulaanbaatar-khotiin-muzei",
+   "name": "Улаанбаатар хотын музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/222320558",
+   "osmName": "Улаанбаатар хотын музей",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.91827,
+     "lng": 106.93613
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "khugjimt-dramiin-teatr-arkhangai",
+   "name": "Хөгжимт драмын театр (Архангай)",
+   "category": "theatre",
+   "region": "Архангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/222584889",
+   "osmName": "Хөгжимт Драмын театр",
+   "location": {
+    "value": {
+     "lat": 47.4729,
+     "lng": 101.45859
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "uvurkhangai-aimgiin-khugjimt-dramiin-teatr",
+   "name": "Өвөрхангай аймгийн хөгжимт драмын театр",
+   "category": "theatre",
+   "region": "Өвөрхангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/222587511",
+   "osmName": "Өвөрхангай аймгийн хөгжимт драмын театр",
+   "location": {
+    "value": {
+     "lat": 46.26667,
+     "lng": 102.77864
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "uvurkhangai-aimgiin-muzei",
+   "name": "Өвөрхангай аймгийн музей",
+   "category": "museum",
+   "region": "Өвөрхангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/222587513",
+   "osmName": "Өвөрхангай Аймгийн Музей",
+   "location": {
+    "value": {
+     "lat": 46.2637,
+     "lng": 102.77961
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "tsengeldekh-khureelen-bayankhongor",
+   "name": "Цэнгэлдэх хүрээлэн (Баянхонгор)",
+   "category": "sport",
+   "region": "Баянхонгор",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/222597592",
+   "osmName": "сдадион",
+   "location": {
+    "value": {
+     "lat": 46.19625,
+     "lng": 100.72337
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "tsengeldekh-khureelen-govi-altai",
+   "name": "Цэнгэлдэх хүрээлэн (Говь-Алтай)",
+   "category": "sport",
+   "region": "Говь-Алтай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/222603459",
+   "osmName": "стадион",
+   "location": {
+    "value": {
+     "lat": 46.36987,
+     "lng": 96.25268
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "soyoliin-tuv-govi-altai",
+   "name": "Соёлын төв (Говь-Алтай)",
+   "category": "culture",
+   "region": "Говь-Алтай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/222606756",
+   "osmName": "Соёлын төв",
+   "location": {
+    "value": {
+     "lat": 46.37197,
+     "lng": 96.25501
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "sukhbaatar-aimgiin-ugsaatnii-zuin-muzei",
+   "name": "Сүхбаатар аймгийн угсаатны зүйн музей",
+   "category": "museum",
+   "region": "Сүхбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/222612684",
+   "osmName": "Сүхбаатар Аймгийн Угсаатны Зүйн Музей",
+   "location": {
+    "value": {
+     "lat": 46.67686,
+     "lng": 113.27855
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "aimgiin-tuv-muzei",
+   "name": "Аймгийн төв музей",
+   "category": "museum",
+   "region": "Хөвсгөл",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/222614562",
+   "osmName": "Аймгийн төв музей",
+   "location": {
+    "value": {
+     "lat": 49.63742,
+     "lng": 100.16228
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "dramiin-teatr-khuvsgul",
+   "name": "Драмын театр (Хөвсгөл)",
+   "category": "theatre",
+   "region": "Хөвсгөл",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/222617305",
+   "osmName": "Драмын театр",
+   "location": {
+    "value": {
+     "lat": 49.63571,
+     "lng": 100.15389
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "muzei-zavkhan",
+   "name": "Музей (Завхан)",
+   "category": "museum",
+   "region": "Завхан",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/224054624",
+   "osmName": "Музей",
+   "location": {
+    "value": {
+     "lat": 47.74184,
+     "lng": 96.84645
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "dramiin-teatr-zavkhan",
+   "name": "Драмын театр (Завхан)",
+   "category": "theatre",
+   "region": "Завхан",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/224054628",
+   "osmName": "Драмын театр",
+   "location": {
+    "value": {
+     "lat": 47.7416,
+     "lng": 96.84712
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "muzei-dornod",
+   "name": "Музей (Дорнод)",
+   "category": "museum",
+   "region": "Дорнод",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/225760349",
+   "osmName": "Музей",
+   "location": {
+    "value": {
+     "lat": 49.54657,
+     "lng": 114.406
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "soyoliin-tuv-khentii-227744572",
+   "name": "Соёлын төв (Хэнтий)",
+   "category": "culture",
+   "region": "Хэнтий",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/227744572",
+   "osmName": "Соёлын Төв",
+   "location": {
+    "value": {
+     "lat": 46.62885,
+     "lng": 109.40824
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "soyoliin-tuv-khuvsgul",
+   "name": "Соёлын төв (Хөвсгөл)",
+   "category": "culture",
+   "region": "Хөвсгөл",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/229362368",
+   "osmName": "соёлын төв",
+   "location": {
+    "value": {
+     "lat": 49.52515,
+     "lng": 97.73654
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "soyoliin-tuv-govi-altai-230723590",
+   "name": "Соёлын төв (Говь-Алтай)",
+   "category": "culture",
+   "region": "Говь-Алтай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/230723590",
+   "osmName": "Соёлын төв",
+   "location": {
+    "value": {
+     "lat": 46.97893,
+     "lng": 95.92585
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "xtra-ice",
+   "name": "Xtra Ice",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/236503067",
+   "osmName": "Xtra Ice",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.90959,
+     "lng": 106.92369
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "ice-arena"
+  },
+  {
+   "id": "manzushiriin-muzei",
+   "name": "Манзуширын музей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/271049501",
+   "osmName": "Manzushir",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.76044,
+     "lng": 106.99473
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "galaxy-khuukhed-zaluuchuudiin-ordon",
+   "name": "Galaxy хүүхэд залуучуудын ордон",
+   "category": "cinema",
+   "region": "Өмнөговь",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/302895254",
+   "osmName": "Galaxy хүүхэд залуучуудын ордон",
+   "location": {
+    "value": {
+     "lat": 43.57345,
+     "lng": 104.43145
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "bukhiin-urguu-tuv",
+   "name": "Бөхийн өргөө (Төв)",
+   "category": "sport",
+   "region": "Төв",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/303147563",
+   "osmName": "Bekhiin ergee",
+   "location": {
+    "value": {
+     "lat": 47.70218,
+     "lng": 106.94964
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "khuukhdiin-ordon-320331773",
+   "name": "Хүүхдийн ордон",
+   "category": "culture",
+   "region": "Дорноговь",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/320331773",
+   "osmName": "Хүүхдийн ордон",
+   "location": {
+    "value": {
+     "lat": 44.89415,
+     "lng": 110.14233
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "naadam-stadion",
+   "name": "Наадам стадион",
+   "category": "sport",
+   "region": "Орхон",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/332609006",
+   "osmName": "Наадам Стадион",
+   "location": {
+    "value": {
+     "lat": 49.02127,
+     "lng": 104.04974
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "tuv-tsengeldekh-385831630",
+   "name": "Төв цэнгэлдэх",
+   "category": "sport",
+   "region": "Булган",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/385831630",
+   "osmName": "Төв Цэнгэлдэх",
+   "location": {
+    "value": {
+     "lat": 48.80279,
+     "lng": 103.54033
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "uurkhaichin-soyoliin-tuv-ordon",
+   "name": "Уурхайчин соёлын төв ордон",
+   "category": "culture",
+   "region": "Орхон",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/386122055",
+   "osmName": "Уурхайчин соёлын төв ордон",
+   "location": {
+    "value": {
+     "lat": 49.02884,
+     "lng": 104.04618
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "wheelchair": {
+    "value": "no",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "urlagiin-tuv",
+   "name": "Урлагийн төв",
+   "category": "culture",
+   "region": "Орхон",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/386643235",
+   "osmName": "Урлагийн төв",
+   "location": {
+    "value": {
+     "lat": 49.02576,
+     "lng": 104.03648
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "khuukhed-zaluuchuudiin-teatr",
+   "name": "Хүүхэд залуучуудын театр",
+   "category": "theatre",
+   "region": "Орхон",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/386659519",
+   "osmName": "Хүүхэд залуучуудын театр",
+   "location": {
+    "value": {
+     "lat": 49.02693,
+     "lng": 104.05751
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "zamiin-uud-stadion",
+   "name": "Замын-Үүд стадион",
+   "category": "sport",
+   "region": "Дорноговь",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/387705738",
+   "osmName": "Замын-Үүд Статион",
+   "location": {
+    "value": {
+     "lat": 43.73289,
+     "lng": 111.88154
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "tuv-tsengeldekh-khureelen-govisumber",
+   "name": "Төв цэнгэлдэх хүрээлэн (Говьсүмбэр)",
+   "category": "sport",
+   "region": "Говьсүмбэр",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/387805729",
+   "osmName": "Төв Цэнгэлдэх Хүрээлэн",
+   "location": {
+    "value": {
+     "lat": 46.35074,
+     "lng": 108.38548
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "shine-tsengeldekh-khureelen",
+   "name": "Шинэ цэнгэлдэх хүрээлэн",
+   "category": "sport",
+   "region": "Увс",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/388449192",
+   "osmName": "Шинэ цэнгэлдэх хүрээлэн",
+   "location": {
+    "value": {
+     "lat": 49.97502,
+     "lng": 92.0528
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "tsengeldekh-khureelen-arkhangai",
+   "name": "Цэнгэлдэх хүрээлэн (Архангай)",
+   "category": "sport",
+   "region": "Архангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/422655975",
+   "osmName": "цэнгэлдэх хүрээлэн",
+   "location": {
+    "value": {
+     "lat": 47.5933,
+     "lng": 101.21105
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "baigaliin-tuukhiin-muzei-arkhangai",
+   "name": "Байгалийн түүхийн музей (Архангай)",
+   "category": "museum",
+   "region": "Архангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/422675978",
+   "osmName": "Байгалийн түүхийн музей",
+   "location": {
+    "value": {
+     "lat": 47.49685,
+     "lng": 101.45167
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "khugjimt-dramiin-teatr-dornod",
+   "name": "Хөгжимт драмын театр (Дорнод)",
+   "category": "theatre",
+   "region": "Дорнод",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/437392774",
+   "osmName": "Хөгжимт Драмын Театр",
+   "location": {
+    "value": {
+     "lat": 48.0694,
+     "lng": 114.51698
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "baigaliin-tuukhiin-muzei-dornod",
+   "name": "Байгалийн түүхийн музей (Дорнод)",
+   "category": "museum",
+   "region": "Дорнод",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/437579469",
+   "osmName": "Байгалийн түүхийн музей",
+   "location": {
+    "value": {
+     "lat": 48.05755,
+     "lng": 114.48804
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "soyoliin-tuv-dornod",
+   "name": "Соёлын төв (Дорнод)",
+   "category": "culture",
+   "region": "Дорнод",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/439261995",
+   "osmName": "Соёлын төв",
+   "location": {
+    "value": {
+     "lat": 49.54637,
+     "lng": 114.40527
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "soyoliin-tuv-dornod-439262283",
+   "name": "Соёлын төв (Дорнод)",
+   "category": "culture",
+   "region": "Дорнод",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/439262283",
+   "osmName": "Соёлын төв",
+   "location": {
+    "value": {
+     "lat": 48.56462,
+     "lng": 113.23778
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "bayan-ulgii-aimgiin-muzei",
+   "name": "Баян-Өлгий аймгийн музей",
+   "category": "museum",
+   "region": "Баян-Өлгий",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/549347808",
+   "osmName": "Баян-Өлгий Аймгийн Музей",
+   "location": {
+    "value": {
+     "lat": 48.96946,
+     "lng": 89.97028
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "website": {
+    "value": "https://museum.bo.gov.mn/",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "choinom-muzei",
+   "name": "Чойном музей",
+   "category": "museum",
+   "region": "Хэнтий",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/611472476",
+   "osmName": "Чойном музей",
+   "location": {
+    "value": {
+     "lat": 46.62769,
+     "lng": 109.40808
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "khalkhgoliin-yalaltiin-muzei",
+   "name": "Халхголын ялалтын музей",
+   "category": "museum",
+   "region": "Дорнод",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/723328699",
+   "osmName": "Халхголын ялалтын музей",
+   "location": {
+    "value": {
+     "lat": 47.63334,
+     "lng": 118.61543
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "usan-sportiin-tuv",
+   "name": "Усан спортын төв",
+   "category": "sport",
+   "region": "Сүхбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/740856351",
+   "osmName": "Усан спортын төв /блгш/",
+   "location": {
+    "value": {
+     "lat": 46.67717,
+     "lng": 113.28025
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "soyol-amraltiin-khureelen",
+   "name": "Соёл амралтын хүрээлэн",
+   "category": "park",
+   "region": "Өмнөговь",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/760821037",
+   "osmName": "Өмнөговь аймгийн Соёл амралтын хүрээлэн",
+   "location": {
+    "value": {
+     "lat": 43.58674,
+     "lng": 104.40664
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "outdoor"
+  },
+  {
+   "id": "urguu-kinoteatr-darkhan-uul",
+   "name": "Өргөө кинотеатр (Дархан-Уул)",
+   "category": "cinema",
+   "region": "Дархан-Уул",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/767462267",
+   "osmName": "Өргөө кино театр",
+   "location": {
+    "value": {
+     "lat": 49.47387,
+     "lng": 105.94738
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "songinokhairkhan-duurgiin-usan-sport-surgaltiin-tuv",
+   "name": "Сонгинохайрхан дүүргийн усан спорт сургалтын төв",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/778267967",
+   "osmName": "Сонгинохайрхан дүүргийн усан спорт сургалтын төв",
+   "district": "Сонгинохайрхан",
+   "location": {
+    "value": {
+     "lat": 47.91274,
+     "lng": 106.8322
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "sportiin-ordon-khentii",
+   "name": "Спортын ордон (Хэнтий)",
+   "category": "sport",
+   "region": "Хэнтий",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/801549715",
+   "osmName": "Спортын ордон",
+   "location": {
+    "value": {
+     "lat": 47.32243,
+     "lng": 110.65573
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "dinozavrtai-park",
+   "name": "Динозавртай парк",
+   "category": "park",
+   "region": "Баянхонгор",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/802599821",
+   "osmName": "диназавртай  парк",
+   "location": {
+    "value": {
+     "lat": 46.19492,
+     "lng": 100.71345
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "outdoor"
+  },
+  {
+   "id": "khugjimt-dramiin-teatr-bayankhongor",
+   "name": "Хөгжимт драмын театр (Баянхонгор)",
+   "category": "theatre",
+   "region": "Баянхонгор",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/802599839",
+   "osmName": "Хөгжимт драмын театр",
+   "location": {
+    "value": {
+     "lat": 46.1965,
+     "lng": 100.71658
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "bayankhongoriin-baigaliin-tuukhiin-muzei",
+   "name": "Баянхонгорын байгалийн түүхийн музей",
+   "category": "museum",
+   "region": "Баянхонгор",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/802612063",
+   "osmName": "Баянхонгор Байгалийн түүхийн музей",
+   "location": {
+    "value": {
+     "lat": 46.19334,
+     "lng": 100.72455
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "khovd-park",
+   "name": "Ховд парк",
+   "category": "park",
+   "region": "Ховд",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/803417143",
+   "osmName": "Khovd Park",
+   "location": {
+    "value": {
+     "lat": 47.9808,
+     "lng": 91.63149
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "outdoor"
+  },
+  {
+   "id": "urguu-kinoteatr-orkhon",
+   "name": "Өргөө кинотеатр (Орхон)",
+   "category": "cinema",
+   "region": "Орхон",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/819731780",
+   "osmName": "Ургоо Эрдэнэт өргөө кино тэатр",
+   "location": {
+    "value": {
+     "lat": 49.02745,
+     "lng": 104.03596
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "cinema"
+  },
+  {
+   "id": "soyoliin-tuv-arkhangai-886611991",
+   "name": "Соёлын төв (Архангай)",
+   "category": "culture",
+   "region": "Архангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/886611991",
+   "osmName": "Соёлын төв",
+   "location": {
+    "value": {
+     "lat": 47.85607,
+     "lng": 99.42714
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "saran-khukhuu-teatr",
+   "name": "Саран хөхөө театр",
+   "category": "theatre",
+   "region": "Дорноговь",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/887088515",
+   "osmName": "Саран хөхөө театр",
+   "location": {
+    "value": {
+     "lat": 44.89269,
+     "lng": 110.13752
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "muzei-khuvsgul",
+   "name": "Музей (Хөвсгөл)",
+   "category": "museum",
+   "region": "Хөвсгөл",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/890144344",
+   "osmName": "музей",
+   "location": {
+    "value": {
+     "lat": 51.10693,
+     "lng": 99.67316
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "kharkhorin-sumiin-soyoliin-tuv",
+   "name": "Хархорин сумын соёлын төв",
+   "category": "culture",
+   "region": "Өвөрхангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/892948962",
+   "osmName": "Хархорин сумын Соёлын төв",
+   "location": {
+    "value": {
+     "lat": 47.1912,
+     "lng": 102.82582
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "tuv-tsengeldekh-khureelen-dornod",
+   "name": "Төв цэнгэлдэх хүрээлэн (Дорнод)",
+   "category": "sport",
+   "region": "Дорнод",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/894881988",
+   "osmName": "Төв цэнгэлдэх хүрээлэн",
+   "location": {
+    "value": {
+     "lat": 48.05418,
+     "lng": 114.48488
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "mkhkh-nii-khulbumbugiin-tuv",
+   "name": "МХХ-ны хөлбөмбөгийн төв",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/961119183",
+   "osmName": "МХХ Хөлбөмбөгийн төв",
+   "district": "Хан-Уул",
+   "location": {
+    "value": {
+     "lat": 47.90014,
+     "lng": 106.91623
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "khalzan-sumiin-soyoliin-tuv",
+   "name": "Халзан сумын соёлын төв",
+   "category": "culture",
+   "region": "Сүхбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/1060211984",
+   "osmName": "Халзан сумын Соёлын төв",
+   "location": {
+    "value": {
+     "lat": 46.16532,
+     "lng": 112.95461
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "erdenesiin-khuree-uran-bichleg-urlagiin-tuv",
+   "name": "Эрдэнэсийн хүрээ уран бичлэг, урлагийн төв",
+   "category": "museum",
+   "region": "Өвөрхангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/1075506545",
+   "osmName": "Erdenesiin Khuree Calligraphy and Art Center",
+   "location": {
+    "value": {
+     "lat": 47.19691,
+     "lng": 102.83575
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "website": {
+    "value": "https://www.erdenesiin-khuree.com/en",
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "ulaanbaatar-tuv-amfiteatr",
+   "name": "Улаанбаатар төв амфитеатр",
+   "category": "theatre",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/1157016068",
+   "osmName": "Ulaanbaatar Central Amphitheater",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91753,
+     "lng": 106.91782
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "bayankhongoriin-tuukh-ugsaatnii-muzei",
+   "name": "Баянхонгорын түүх, угсаатны музей",
+   "category": "museum",
+   "region": "Баянхонгор",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/1160592162",
+   "osmName": "Баянхонгор Түүх угсаатны музей",
+   "location": {
+    "value": {
+     "lat": 46.19581,
+     "lng": 100.72362
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "narhan-water-park",
+   "name": "Narhan Water Park",
+   "category": "park",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/1364939813",
+   "osmName": "Narhan Water park 1",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 48.03363,
+     "lng": 107.23344
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "outdoor"
+  },
+  {
+   "id": "barkhas-water-park",
+   "name": "Barkhas Water Park",
+   "category": "park",
+   "region": "Дархан-Уул",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/1364949339",
+   "osmName": "Barkhas water park",
+   "location": {
+    "value": {
+     "lat": 49.19077,
+     "lng": 105.87754
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "outdoor"
+  },
+  {
+   "id": "bukhiin-urguu-orkhon",
+   "name": "Бөхийн өргөө (Орхон)",
+   "category": "sport",
+   "region": "Орхон",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/1374062187",
+   "osmName": "Бөхийн өргөө",
+   "location": {
+    "value": {
+     "lat": 49.03508,
+     "lng": 104.06418
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "ara-arena",
+   "name": "ARA Arena",
+   "category": "sport",
+   "region": "Архангай",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/1378094028",
+   "osmName": "ARA Arena",
+   "location": {
+    "value": {
+     "lat": 47.4725,
+     "lng": 101.46106
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "zadgai-nogoon-teatr",
+   "name": "Задгай ногоон театр",
+   "category": "theatre",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/1495767133",
+   "osmName": "Задгай ногоон театр",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.91193,
+     "lng": 106.91742
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "theatre"
+  },
+  {
+   "id": "darkhan-united-arena",
+   "name": "Darkhan United Arena",
+   "category": "sport",
+   "region": "Дархан-Уул",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/1548549558",
+   "osmName": "Darkhan United Arena",
+   "location": {
+    "value": {
+     "lat": 49.4641,
+     "lng": 105.96088
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "stadium"
+  },
+  {
+   "id": "undesnii-tsetserlegt-khureelen",
+   "name": "Үндэсний цэцэрлэгт хүрээлэн",
+   "category": "park",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/669481264",
+   "osmName": "Үндэсний Цэцэрлэгт Хүрээлэн",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.89751,
+     "lng": 106.97874
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "outdoor"
+  },
+  {
+   "id": "tsagaandarium-galerei",
+   "name": "Tsagaandarium галерей",
+   "category": "museum",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/158557231",
+   "osmName": "Tsagaandarium",
+   "district": "Хан-Уул",
+   "location": {
+    "value": {
+     "lat": 47.88781,
+     "lng": 106.91086
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "exhibition"
+  },
+  {
+   "id": "sport-tsogtsolbor",
+   "name": "Спорт цогцолбор",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/862469992",
+   "osmName": "Спорт цогцолбор",
+   "district": "Баянзүрх",
+   "location": {
+    "value": {
+     "lat": 47.91391,
+     "lng": 106.97419
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  },
+  {
+   "id": "usan-sport-surgaltiin-tuv",
+   "name": "Усан спорт сургалтын төв",
+   "category": "sport",
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "osmRef": "way/158493301",
+   "osmName": "Усан Спорт Сургалтын Төв",
+   "district": "Сүхбаатар",
+   "location": {
+    "value": {
+     "lat": 47.92153,
+     "lng": 106.92944
+    },
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-12"
+   },
+   "layoutId": "arena"
+  }
+ ]
+}

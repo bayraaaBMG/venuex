@@ -1,0 +1,15 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.lighthouse/
+coverage/
+.env
+.env.*
+!.env.example
+*.local
+.vercel/
+.firebase/
+*.log
+.DS_Store
+Thumbs.db
