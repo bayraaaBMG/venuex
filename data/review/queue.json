@@ -1,0 +1,354 @@
+{
+ "duplicates": [
+  {
+   "a": "node/3900916697",
+   "b": "node/3900923837",
+   "distance": 60,
+   "similarity": 0.42,
+   "reason": "нэг барилгад ижил төрөл"
+  },
+  {
+   "a": "node/3896582885",
+   "b": "node/3896589699",
+   "distance": 585,
+   "similarity": 1,
+   "reason": "төстэй нэр"
+  },
+  {
+   "a": "node/3902611293",
+   "b": "node/3902611300",
+   "distance": 430,
+   "similarity": 1,
+   "reason": "төстэй нэр"
+  },
+  {
+   "a": "way/111314444",
+   "b": "way/288074039",
+   "distance": 286,
+   "similarity": 0.62,
+   "reason": "төстэй нэр"
+  },
+  {
+   "a": "way/225055291",
+   "b": "way/225061115",
+   "distance": 413,
+   "similarity": 1,
+   "reason": "төстэй нэр"
+  },
+  {
+   "a": "way/302896679",
+   "b": "way/386760723",
+   "distance": 794,
+   "similarity": 1,
+   "reason": "төстэй нэр"
+  },
+  {
+   "a": "way/386120981",
+   "b": "way/819467586",
+   "distance": 323,
+   "similarity": 1,
+   "reason": "төстэй нэр"
+  },
+  {
+   "a": "way/422800173",
+   "b": "way/819467586",
+   "distance": 200,
+   "similarity": 0.67,
+   "reason": "төстэй нэр"
+  }
+ ],
+ "conflicts": [
+  {
+   "venue": "tuv-tsengeldekh",
+   "field": "capacity",
+   "kept": 12500,
+   "keptSource": "wikipedia-stadium",
+   "other": 20000,
+   "otherSource": "wikidata"
+  },
+  {
+   "venue": "aic-steppe-arena",
+   "field": "capacity",
+   "kept": 2600,
+   "keptSource": "steppe-about",
+   "other": 3600,
+   "otherSource": "wikidata"
+  },
+  {
+   "venue": "way/669481264",
+   "field": "location",
+   "kept": {
+    "lat": 47.89751,
+    "lng": 106.97874
+   },
+   "keptSource": "osm",
+   "other": {
+    "lat": 47.90028,
+    "lng": 106.94333,
+    "gap": 2658
+   },
+   "otherSource": "wikidata"
+  }
+ ],
+ "submissions": [],
+ "wikidataUnmatched": [
+  {
+   "id": "Q932232",
+   "name": "Altai Tavan Bogd National Park",
+   "lat": 48.55,
+   "lng": 88.61667
+  },
+  {
+   "id": "Q1266074",
+   "name": "Горхи Тэрэлжийн байгалийн цогцолборт газар",
+   "lat": 48.1502,
+   "lng": 107.57601
+  },
+  {
+   "id": "Q1533528",
+   "name": "Говь гурван сайхан",
+   "lat": 43.80273,
+   "lng": 101.58966
+  },
+  {
+   "id": "Q1639106",
+   "name": "Хустайн байгалийн цогцолборт газар",
+   "lat": 47.7,
+   "lng": 105.9
+  },
+  {
+   "id": "Q134006733",
+   "name": "Морин Хуур Цогцолбор",
+   "lat": 49.47528,
+   "lng": 105.94783
+  },
+  {
+   "id": "Q135650727",
+   "name": "Цагдаагийн Музей"
+  },
+  {
+   "id": "Q136061645",
+   "name": "Астропарк",
+   "lat": 47.92114,
+   "lng": 106.95431
+  },
+  {
+   "id": "Q136221007",
+   "name": "Уран барималч Ч.Дашзэвэгийн гэр музей"
+  },
+  {
+   "id": "Q138011115",
+   "name": "Дорнод аймгийн музей"
+  },
+  {
+   "id": "Q138011122",
+   "name": "Завхан аймгийн музей"
+  },
+  {
+   "id": "Q138011126",
+   "name": "Говь-Алтай аймгийн музей"
+  },
+  {
+   "id": "Q4334956",
+   "name": "Onon-Balj National Park",
+   "lat": 49.24667,
+   "lng": 111.75806
+  },
+  {
+   "id": "Q4438171",
+   "name": "Erdenet Sports Centre",
+   "lat": 49.0278,
+   "lng": 104.044
+  },
+  {
+   "id": "Q4499886",
+   "name": "Khorgo-Terkhiin Tsagaan Nuur National Park",
+   "lat": 48.17083,
+   "lng": 99.72222
+  },
+  {
+   "id": "Q4503069",
+   "name": "Tsambagarav Uul National Park",
+   "lat": 48.671,
+   "lng": 90.96
+  },
+  {
+   "id": "Q5926577",
+   "name": "Q5926577",
+   "lat": 47.9138,
+   "lng": 106.922
+  },
+  {
+   "id": "Q11310473",
+   "name": "Q11310473"
+  },
+  {
+   "id": "Q16605707",
+   "name": "Q16605707",
+   "lat": 49.4916,
+   "lng": 105.912
+  },
+  {
+   "id": "Q18409713",
+   "name": "Q18409713"
+  },
+  {
+   "id": "Q25631625",
+   "name": "Хан Хэнтий Аварга"
+  },
+  {
+   "id": "Q111128419",
+   "name": "Q111128419"
+  },
+  {
+   "id": "Q17034528",
+   "name": "Museum of Mongolian Costumes"
+  },
+  {
+   "id": "Q24036677",
+   "name": "Khar Us Nuur National Park",
+   "lat": 48.03333,
+   "lng": 92.28333
+  },
+  {
+   "id": "Q24068744",
+   "name": "Khuvsgul National Park",
+   "lat": 51.1,
+   "lng": 100.5
+  },
+  {
+   "id": "Q25631559",
+   "name": "Хэлмэгдэгсэдийн музей",
+   "lat": 47.91522,
+   "lng": 106.92061
+  },
+  {
+   "id": "Q48790878",
+   "name": "G-Mobile Arena",
+   "lat": 47.8553,
+   "lng": 106.7893
+  },
+  {
+   "id": "Q55641210",
+   "name": "National Defense University"
+  },
+  {
+   "id": "Q56302237",
+   "name": "Монголын Үлэг Гүрвэлийн Төв Музей",
+   "lat": 47.9234,
+   "lng": 106.9057
+  },
+  {
+   "id": "Q57384757",
+   "name": "13-р зуун цогцолбор",
+   "lat": 47.57336,
+   "lng": 107.79453
+  },
+  {
+   "id": "Q64867608",
+   "name": "ALDAR Sport Complex"
+  },
+  {
+   "id": "Q64867610",
+   "name": "National Football Indoor Stadium",
+   "lat": 47.90005,
+   "lng": 106.91627
+  },
+  {
+   "id": "Q75678797",
+   "name": "National Sport Center",
+   "lat": 47.90053,
+   "lng": 106.91552
+  },
+  {
+   "id": "Q89626391",
+   "name": "Tarvagatai Nuruu National Park",
+   "lat": 48,
+   "lng": 97.5
+  },
+  {
+   "id": "Q91282280",
+   "name": "Khangai Nuruu National Park",
+   "lat": 47.2,
+   "lng": 101.4
+  },
+  {
+   "id": "Q91289948",
+   "name": "Khan-Khokhi Khyargas Mountain National Park",
+   "lat": 49.42,
+   "lng": 94.79
+  },
+  {
+   "id": "Q92251438",
+   "name": "Har Us Nuur National Park",
+   "lat": 48.3,
+   "lng": 92.74
+  },
+  {
+   "id": "Q95000721",
+   "name": "Ikh Bogd Uul National Park",
+   "lat": 45,
+   "lng": 100.3
+  },
+  {
+   "id": "Q95001944",
+   "name": "Bulgan Gol-Ikh Ongog National Park",
+   "lat": 46.1,
+   "lng": 91.16
+  },
+  {
+   "id": "Q95927289",
+   "name": "Ulaagchinii Khar Nuur National Park",
+   "lat": 48.37,
+   "lng": 95.62
+  },
+  {
+   "id": "Q95936402",
+   "name": "Munkhkhairkhan National Park",
+   "lat": 47,
+   "lng": 92.5
+  },
+  {
+   "id": "Q97097225",
+   "name": "National Statistics Office of Mongolia"
+  },
+  {
+   "id": "Q97263274",
+   "name": "Нөмрөгийн ДЦГ",
+   "lat": 46.88042,
+   "lng": 119.54869
+  },
+  {
+   "id": "Q106935944",
+   "name": "Inner Mongolia Library"
+  },
+  {
+   "id": "Q115217177",
+   "name": "Баян-Өлгий аймгийн музей"
+  },
+  {
+   "id": "Q129260932",
+   "name": "Word Financial History Museum",
+   "lat": 47.91597,
+   "lng": 106.91908
+  },
+  {
+   "id": "Q130272393",
+   "name": "National Museum of Natural Sciences",
+   "lat": 47.88319,
+   "lng": 106.94219
+  }
+ ],
+ "unlocated": [
+  "ug-arena",
+  "ulaanbaatar-teatr",
+  "undesnii-urlagiin-ikh-teatr",
+  "naash-ir"
+ ],
+ "unverified": [
+  "ug-arena",
+  "ulaanbaatar-teatr",
+  "undesnii-urlagiin-ikh-teatr",
+  "naash-ir"
+ ]
+}

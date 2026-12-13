@@ -1,14 +1,15 @@
 # VenueX: хөгжүүлэгч, AI агентад зориулсан заавар
 
-React 19 + Vite + TypeScript SPA. Backend байхгүй (Phase 1). Хэрэглэгчид харагдах бүх текст монгол хэлээр.
+React 19 + Vite + TypeScript SPA. Backend байхгүй. Хэрэглэгчид харагдах бүх текст монгол хэлээр.
 
 ## Команд
 
 - `npm run dev`, `npm run build` (typecheck орсон), `npm run preview` (dist-ийг vercel.json-ий header-тэй үйлчилнэ)
-- `npm run lint`, `npm test`, `npm run test:e2e` (3 хөтөч, 10 орчим минут)
+- `npm run lint`, `npm test`, `npm run test:e2e` (3 хөтөч, 20 орчим минут; 8 GB RAM-д `WORKERS=1`)
 - Нэг тест: `npx vitest run tests/unit/engine.test.ts`, `npx playwright test flows --project=desktop-chromium`
-- `npm run data:build`: `data/curation.mjs` + `data/osm-snapshot.json` → `src/data/venues.json`
-- `npm run data:import`: Overpass-аас дахин татна. Шаардлагагүй бол бүү ажиллуул (нийтийн сервер).
+- `npm run data:build`: `data/raw/` + `data/curation.mjs` + `data/review/decisions.json` → `src/data/*.json`, `docs/DATA_COVERAGE.md`. Бусад команд: docs/DATA_COLLECTION.md
+- `npm run data -- collect`: OSM, Wikidata-аас дахин татна. Шаардлагагүй бол бүү ажиллуул (нийтийн сервер).
+- `npm run benchmark`, `npm run test:lighthouse` (`RUNS`, `PAGES`, `PRESETS`), `npm run test:links`: компьютер сул үед.
 
 ## Зөрчиж болохгүй дүрэм
 
@@ -17,13 +18,14 @@ React 19 + Vite + TypeScript SPA. Backend байхгүй (Phase 1). Хэрэгл
 3. **Хуурамч сул суудал, үнэ, хуваарь бүү харуул.** `LiveProvider`-ийг гэрээгүйгээр бүү хэрэгжүүл.
 4. Төлбөртэй үйлчилгээ, Firebase Blaze, production deploy, secret commit: эзэмшигчийн зөвшөөрөлгүй хийхгүй.
 5. Google Maps-аас өгөгдөл бүү хуул. OSM attribution-ийг бүү нуу.
-6. `src/data/venues.json`-ийг гараар бүү зас. `data/curation.mjs`-ийг засаад `data:build` ажиллуул.
+6. `src/data/*.json` (`media.json`-оос бусад), `data/ids.json`-ийг гараар бүү зас. `data/curation.mjs` эсвэл `data/review/decisions.json`-ийг засаад `data:build` ажиллуул.
 7. `data/curation.mjs` дэх `legacy` жагсаалтын **дарааллыг бүү өөрчил**: хэрэглэгчдийн хуучин дуртай газрын индекс.
 
 ## Бүтэц
 
-- `src/engine/`: цэвэр TypeScript. React, Three.js импортлохгүй.
-- `src/scene/`: Three.js зөвхөн энд. Lazy ачаална.
+- `pipeline/`: өгөгдөл цуглуулах систем (Node, хөтчид орохгүй).
+- `src/engine/`: цэвэр TypeScript. React, Three.js импортлохгүй. Загвар `templates/`, тоо `layouts.ts`, нэр `catalog.ts`.
+- `src/scene/`: Three.js зөвхөн энд, Web Worker-т ажиллана. UI нь зөвхөн `host.ts`-ийн `startScene`-ийг дуудна.
 - `src/features/<нэр>/`: хуудас, түүний хэсгүүд.
 - `src/integrations/tickets/`: тасалбарын adapter.
 - `src/domain/schema.ts`: Zod. Хөтчийн bundle-д оруулж болохгүй.
@@ -34,7 +36,9 @@ React 19 + Vite + TypeScript SPA. Backend байхгүй (Phase 1). Хэрэгл
 - Координат: метр; x баруун, y дээш, z тайзнаас үзэгч рүү. `yaw = 0` нь −z рүү харна; Three.js-д `rotation.y = -yaw`.
 - URL-д хадгалах төлөвт `useSearchParams` биш `src/app/useUrlState.ts` ашигла: эхнийх нь дараалсан өөрчлөлтийг алдаж, хайлтын талбарын текстийг эвддэг.
 - Browser тест OSM tile-ыг орлуулдаг тул газрын зургийн өөрчлөлтийг гараар мөн шалга.
-- `SeatScene` хэрэгцээгээр зурна (тогтмол render loop байхгүй). Өөрчлөлт хийсний дараа render хүсэх ёстой.
+- `SeatScene`, `MediaScene` worker дотор ажиллана: `document`, `window` ашиглаж болохгүй. Хэрэгцээгээр зурна (тогтмол render loop байхгүй): өөрчлөлт хийсний дараа render хүсэх ёстой.
+- Нийтэд бичих боломж (`/register` илгээх г.м.) нээхгүй: эхлээд эрхийн шалгалт, emulator тест.
+- `public/media/` файл солиход нэрийн хувилбарыг (`-v2`) нэмж, `sha256`, `sizeBytes`-ийг шинэчил.
 - Хувилбарыг зориуд барьсан: react-router 7 (8 нь Node 22.22+), TypeScript 6 (typescript-eslint 7-г дэмжихгүй), jsdom 27. Учрыг docs/FEASIBILITY.md-ээс үз.
 - 4173 порт завгүй бол Playwright эхлэхгүй: `npm run preview` ажиллаж байгаа эсэхийг шалга.
 

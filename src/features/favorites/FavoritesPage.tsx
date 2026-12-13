@@ -6,7 +6,7 @@ import { useFavorites } from './store'
 
 export default function FavoritesPage() {
   usePageMeta('Хадгалсан газрууд', 'Таны хадгалсан үзвэр, үйлчилгээний газрууд.')
-  const favorites = useFavorites().map((id) => getVenue(id)!)
+  const favorites = [...new Set(useFavorites().map(getVenue))].filter((v) => v !== undefined)
   return (
     <div className="wrap page">
       <div className="stack">

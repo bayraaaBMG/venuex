@@ -20,8 +20,19 @@ const ticketMn: TicketProvider = {
   bookingUrl: () => ticketMn.homeUrl,
 }
 
+/** Нүүр хуудас руу нь л шилжүүлдэг суваг: сайтаас нь хуваарь, үнэ татахгүй (Ticketly-ийн нөхцөл робот хориглодог). */
+const site = (id: string, name: string, homeUrl: string, description: string): TicketProvider => ({
+  mode: 'redirect', id, name, homeUrl, description, bookingUrl: () => null,
+})
+
 /** Дараалал = тэргүүлэх зэрэг: байгууллагын өөрийн суваг эхэнд. */
-export const ticketProviders: TicketProvider[] = [steppeArena, ticketMn]
+export const ticketProviders: TicketProvider[] = [
+  steppeArena,
+  ticketMn,
+  site('e-ticket-mn', 'E-ticket.mn', 'https://e-ticket.mn/', 'Арга хэмжээний цахим тасалбар.'),
+  site('mticket-mn', 'Mticket.mn', 'https://mticket.mn/', 'Арга хэмжээний цахим тасалбар.'),
+  site('ticketly-mn', 'Ticketly.mn', 'https://ticketly.mn/', 'Арга хэмжээний цахим тасалбар.'),
+]
 
 export interface BookingLink {
   provider: TicketProvider

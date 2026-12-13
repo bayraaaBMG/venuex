@@ -1,7 +1,7 @@
 import {
   HEAD_RADIUS, SHOULDER_DROP, SHOULDER_RADIUS, deg, distance, forward, segmentHitsBox, segmentHitsSphere,
 } from './geometry'
-import type { EventConfiguration, FocusSurface, Seat, StructureBox, Vec3 } from './types'
+import type { Doorway, EventConfiguration, FocusSurface, Seat, StructureBox, Vec3 } from './types'
 
 export interface SeatMetrics {
   /** Нүднээс тайз/талбайн төв хүртэлх шулуун зай, м. */
@@ -73,6 +73,16 @@ export function seatMetrics({ eye }: Seat, { focus }: EventConfiguration): SeatM
   }
 }
 
+/** Хамгийн ойр гарц хүртэлх шулуун зай, м. Алхах замын урт биш. */
+export function nearestExit({ position }: Seat, doorways: Doorway[]): { doorway: Doorway; distance: number } | null {
+  let best: { doorway: Doorway; distance: number } | null = null
+  for (const doorway of doorways) {
+    const d = distance(position, doorway.position)
+    if (!best || d < best.distance) best = { doorway, distance: d }
+  }
+  return best
+}
+
 /**
  * Нүднээс тайзны цэг бүр рүү цацраг татаж халхлалтыг тооцно.
  * Бусад үзэгчийг толгой + мөрний хоёр бөмбөрцгөөр төлөөлүүлж, танхим дүүрэн гэж үзнэ (хамгийн муу тохиолдол).
@@ -88,13 +98,24 @@ export function seatVisibility(
   const { eye } = seat
   const reach = Math.max(...samples.map((p) => distance(eye, p)))
   const highest = Math.max(eye.y, ...samples.map((p) => p.y))
-  const people = seats.filter(
-    (s) =>
-      s.id !== seat.id &&
-      !closed.has(s.section) &&
-      s.eye.y - SHOULDER_DROP - SHOULDER_RADIUS < highest &&
-      distance(s.eye, eye) < reach,
-  )
+  // Тайзны зүг рүү нээгдэх шаантаг доторх хүн л халхалж чадна: 20,000 суудалтай танхимд шалгах хүний тоог олон дахин багасгана.
+  const axis = { x: config.focus.center.x - eye.x, z: config.focus.center.z - eye.z }
+  const turn = (x: number, z: number) => Math.atan2(axis.x * z - axis.z * x, axis.x * x + axis.z * z)
+  const turns = samples.map((p) => turn(p.x - eye.x, p.z - eye.z))
+  const [left, right] = [Math.min(...turns), Math.max(...turns)]
+  // Талбайн ирмэг дээр шууд дээрээс харах үед шаантаг утгагүй: бүгдийг шалгана.
+  const wide = right - left > Math.PI * 0.9
+  const people = seats.filter((s) => {
+    if (s.id === seat.id || closed.has(s.section) || s.eye.y - SHOULDER_DROP - SHOULDER_RADIUS >= highest) return false
+    const x = s.eye.x - eye.x
+    const z = s.eye.z - eye.z
+    const flat = Math.hypot(x, z)
+    if (flat > reach) return false
+    if (wide || flat < 1) return distance(s.eye, eye) < reach
+    const margin = Math.asin(SHOULDER_RADIUS / flat)
+    const t = turn(x, z)
+    return t > left - margin && t < right + margin && distance(s.eye, eye) < reach
+  })
   const obstacles = new Set<string>()
   let structure = 0
   let heads = 0

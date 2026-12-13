@@ -7,7 +7,7 @@ import { useTheme } from './theme'
 const nav: { to: string; label: string; icon: IconName }[] = [
   { to: '/venues', label: 'Газрууд', icon: 'list' },
   { to: '/map', label: 'Зураг', icon: 'map' },
-  { to: '/events', label: 'Үзвэр', icon: 'ticket' },
+  { to: '/events', label: 'Үзвэр', icon: 'calendar' },
   { to: '/favorites', label: 'Хадгалсан', icon: 'heart' },
 ]
 
@@ -38,11 +38,12 @@ export function Layout() {
         <div className="wrap">
           <nav aria-label="Нэмэлт цэс">
             <Link to="/about">Мэдээллийн эх сурвалж</Link>
+            <Link to="/register">Байгууллага бүртгүүлэх</Link>
             <Link to="/help">Тусламж</Link>
             <Link to="/privacy">Нууцлал</Link>
             <Link to="/terms">Үйлчилгээний нөхцөл</Link>
           </nav>
-          <p>VenueX 0.2 нь туршилтын хувилбар бөгөөд тасалбар борлуулахгүй. Байршлын өгөгдөл <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p>
+          <p>VenueX 0.3 нь туршилтын хувилбар бөгөөд тасалбар борлуулахгүй. Байршлын өгөгдөл <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p>
         </div>
       </footer>
       <ScrollRestoration />

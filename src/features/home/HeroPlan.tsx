@@ -9,8 +9,8 @@ const SCALE = 20
 const px = (n: number) => +(n * SCALE).toFixed(1)
 const { seats: allSeats, byCode, layout } = getVenueModel('theatre')
 const config = layout.configurations[0]
-// Тагт нь амфитеатрын дээр давхцдаг тул дээрээс харсан зурагт оруулахгүй.
-const seats = allSeats.filter((s) => s.section !== 'E')
+// Тагт, ложа нь партерын дээр давхцдаг тул дээрээс харсан зурагт оруулахгүй.
+const seats = allSeats.filter((s) => ['A', 'B', 'C', 'D'].includes(s.section))
 /** Олон зуун <circle>-ийн оронд тэг урттай, дугуй үзүүртэй зураасуудаас бүрдсэн нэг path: DOM хөнгөн байна. */
 const dots = (list: Seat[]) => list.map((s) => `M${px(s.position.x)} ${px(s.position.z)}h0`).join('')
 const vipDots = dots(seats.filter((s) => s.category === 'vip'))

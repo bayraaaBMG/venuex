@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { getVenue, venues } from '../../data/venues'
+import summary from '../../data/summary.json'
 
 const KEY = 'venuex:favorites'
 const LEGACY_KEY = 'venuex-fav' // MVP 0.1: тоон ID-ийн массив
@@ -13,12 +13,15 @@ function parse(key: string): unknown[] | null {
   }
 }
 
+/** Бүтэн лавлахыг ачаалахгүйн тулд энд зөвхөн id-ийн хэлбэрийг шалгана; байхгүй газрыг FavoritesPage алгасна. */
+const isId = (id: unknown): id is string => typeof id === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)
+
 /** Хадгалсан утгыг шалгаж уншина; шинэ түлхүүр байхгүй бол MVP 0.1-ийн жагсаалтыг шилжүүлнэ. */
 export function loadFavorites(): string[] {
   const current = parse(KEY)
-  if (current) return [...new Set(current.filter((id): id is string => typeof id === 'string' && !!getVenue(id)))]
+  if (current) return [...new Set(current.filter(isId))]
   const legacy = parse(LEGACY_KEY) ?? []
-  return venues.filter((v) => v.legacyId !== undefined && legacy.includes(v.legacyId)).map((v) => v.id)
+  return summary.legacyIds.filter((_, i) => legacy.includes(i))
 }
 
 let favorites = loadFavorites()

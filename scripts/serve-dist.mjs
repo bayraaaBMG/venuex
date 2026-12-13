@@ -4,6 +4,7 @@
  */
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
+import { createSecureServer } from 'node:http2'
 import { extname, join, normalize, sep } from 'node:path'
 import { brotliCompressSync, constants } from 'node:zlib'
 
@@ -16,6 +17,8 @@ const TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.glb': 'model/gltf-binary',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
 }
@@ -31,9 +34,9 @@ async function load(file) {
   return cache.get(file)
 }
 
-createServer(async (req, res) => {
+const handler = async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
-  const isAsset = path.startsWith('/assets/')
+  const isAsset = /^\/(assets|media)\//.test(path)
   let file = normalize(join(root, path))
   let body = file.startsWith(root + sep) && extname(file) ? await load(file).catch(() => null) : null
   if (!body) {
@@ -46,4 +49,9 @@ createServer(async (req, res) => {
   res.setHeader('Cache-Control', isAsset ? 'public, max-age=31536000, immutable' : 'no-cache')
   if (COMPRESSED.has(extname(file))) res.setHeader('Content-Encoding', 'br')
   res.end(body)
-}).listen(PORT, 'localhost', () => console.log(`http://localhost:${PORT}`))
+}
+
+// TLS_DIR өгвөл бодит hosting шиг HTTP/2-оор үйлчилнэ (key.pem, cert.pem; өөрөө гарын үсэг зурсан байж болно).
+const tls = process.env.TLS_DIR
+const server = tls ? createSecureServer({ key: await readFile(join(tls, 'key.pem')), cert: await readFile(join(tls, 'cert.pem')), allowHTTP1: true }, handler) : createServer(handler)
+server.listen(PORT, 'localhost', () => console.log(`${tls ? 'https' : 'http'}://localhost:${PORT}`))

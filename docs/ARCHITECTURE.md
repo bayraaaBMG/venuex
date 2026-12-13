@@ -2,37 +2,42 @@
 
 ## Ерөнхий зураг
 
-Phase 1 нь **сервергүй статик SPA**. Лавлах build хийх үед бэлтгэгддэг тул өгөгдлийн сангийн зардал, хязгаар, нууц түлхүүр байхгүй.
+**Сервергүй статик SPA.** Лавлах build хийх үед бэлтгэгддэг тул өгөгдлийн сангийн зардал, хязгаар, нууц түлхүүр байхгүй.
 
 ```
-data/curation.mjs ─┐
-data/osm-snapshot ─┴─ build-venues.mjs ─→ src/data/venues.json ─→ features/*
-engine/layouts ─→ generate ─→ суудлууд ─┬→ view (зай, өнцөг, халхлалт)
-                                        ├→ features/seats/SeatMap (2D SVG)
-                                        └→ scene/SeatScene (3D, lazy)
+OSM, Wikidata, CSV ─→ data/raw, data/submissions ─┐
+data/curation.mjs, data/review/decisions.json ────┴─ pipeline/ ─→ src/data/venues.json ─→ features/*
+
+engine/templates ─→ layouts ─→ generate ─→ суудлууд ─┬→ view, recommend (зай, өнцөг, халхлалт, санал)
+                                                    ├→ features/seats/SeatMap (2D SVG)
+                                                    └→ scene/host ⇄ scene.worker ─→ SeatScene (3D)
 ```
 
 ## Хавтас
 
 | Хавтас | Үүрэг | Хамаарлын дүрэм |
 |---|---|---|
-| `src/domain` | Төрөл, 22 entity-ийн Zod schema | Юунаас ч хамаарахгүй |
+| `src/domain` | Төрөл, ангилал, 27 entity-ийн Zod schema, хүсэлтийн төлөвийн машин | Юунаас ч хамаарахгүй |
 | `src/engine` | Суудал үүсгэх, хэмжих, шалгах | React, Three.js, DOM ашиглахгүй |
-| `src/scene` | Three.js дүрслэл | engine-ийг ашиглана, React мэдэхгүй |
+| `src/scene` | Three.js дүрслэл, Web Worker | engine-ийг ашиглана, React мэдэхгүй |
 | `src/data` | Лавлах, хайлт | |
 | `src/integrations/tickets` | Тасалбарын adapter | |
 | `src/features` | Хуудас тус бүрийн UI | |
 | `src/components`, `src/styles` | Дизайн систем | |
 | `src/app` | Маршрут, бүтэц, theme, meta | |
-| `data`, `scripts` | Импорт, build, шалгалтын хэрэгсэл | Хөтчид орохгүй |
+| `pipeline`, `data`, `scripts`, `tools` | Өгөгдөл цуглуулах, хэмжих, шалгах хэрэгсэл | Хөтчид орохгүй |
 
 ## Гол шийдвэрүүд
 
-**Engine-ийг дүрслэлээс салгасан.** Зай, өнцөг, халхлалтыг хөтөчгүйгээр unit тестээр шалгана. Phase 2-т ижил код серверт эсвэл байгууллагын редакторт ажиллана.
+**Engine-ийг дүрслэлээс салгасан.** Зай, өнцөг, халхлалтыг хөтөчгүйгээр unit тестээр шалгана. Ижил код Web Worker-т, хожим серверт ч ажиллана.
 
 **Төлөвийг URL-д хадгална.** Шүүлтүүр, суудал, тайзны хувилбар, харьцуулалт бүгд URL-д. Холбоосоо илгээхэд нөгөө хүн яг тэр суудлыг харна; Back товч ажиллана. MVP-д байгаагүй.
 
-**3D, газрын зургийг хэрэгтэй үед татна.** Three.js (~143 kB gzip), Leaflet (~44 kB) зөвхөн өөрийн хуудсанд ачаалагдана. Хуудасны үндсэн агуулга эхэлж зурагдсаны дараа татна.
+**3D, газрын зургийг хэрэгтэй үед татна.** Three.js (~143 kB gzip), Leaflet (~44 kB) зөвхөн өөрийн хуудсанд ачаалагдана. Хуудасны үндсэн агуулга эхэлж зурагдсаны дараа ажиллуулна. Аль зам ямар файл хэрэглэхийг build үед тооцож урьдчилан татуулна (`routePreload`, `vite.config.ts`).
+
+**3D-г Web Worker-т зурна.** WebGL эхлүүлэх, геометр байгуулах ажил үндсэн thread-ийг блоклодог байсныг арилгасан. Үр дүн: [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md).
+
+**Нийтэд бичих боломж нээгээгүй.** `/register` маягт хөтөч дотор шалгаад файл болгон татуулна, хаашаа ч илгээхгүй. Нэвтрэлт, эрхийн шалгалт бэлэн болсны дараа `ModerationStore`-ийг хэрэгжүүлнэ.
 
 **Хэрэгцээгээр зурна.** Камер хөдлөөгүй үед GPU ажиллахгүй, утасны цэнэг хэмнэнэ. Суудлууд instancing-аар цөөн draw call-д зурагдана.
 

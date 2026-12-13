@@ -1,0 +1,180 @@
+{
+ "total": 501,
+ "located": 497,
+ "byCategory": {
+  "sport": 117,
+  "concert": 7,
+  "theatre": 23,
+  "culture": 58,
+  "cinema": 14,
+  "museum": 61,
+  "entertainment": 45,
+  "event-hall": 24,
+  "park": 27,
+  "library": 36,
+  "resort": 89
+ },
+ "byRegion": {
+  "Улаанбаатар": 187,
+  "Архангай": 17,
+  "Баянхонгор": 8,
+  "Дорноговь": 13,
+  "Дорнод": 20,
+  "Дундговь": 9,
+  "Төв": 35,
+  "Өвөрхангай": 22,
+  "Хэнтий": 13,
+  "Дархан-Уул": 20,
+  "Булган": 15,
+  "Увс": 12,
+  "Ховд": 9,
+  "Говьсүмбэр": 9,
+  "Сэлэнгэ": 17,
+  "Баян-Өлгий": 4,
+  "Орхон": 14,
+  "Өмнөговь": 24,
+  "Говь-Алтай": 13,
+  "Сүхбаатар": 9,
+  "Хөвсгөл": 17,
+  "Завхан": 14
+ },
+ "soums": 105,
+ "withHall": 287,
+ "legacyIds": [
+  "tuv-tsengeldekh",
+  "aic-steppe-arena",
+  "ug-arena",
+  "asa-arena",
+  "buyant-ukhaa",
+  "sportiin-tuv-ordon",
+  "bukhiin-urguu",
+  "ulaanbaatar-teatr",
+  "duuri-bujgiin-teatr",
+  "dramiin-teatr",
+  "khuukheldein-teatr",
+  "undesnii-urlagiin-ikh-teatr",
+  "soyoliin-tuv-urguu",
+  "ulaanbaatar-palas",
+  "khuukhdiin-ordon",
+  "rtsnk",
+  "urguu-kino",
+  "tengis-kino",
+  "chinggis-khaan-muzei",
+  "undesnii-muzei",
+  "bogd-khaanii-ordon",
+  "choijin-lam",
+  "baigaliin-tuukhiin-muzei",
+  "teatriin-muzei",
+  "uran-zurgiin-galerei",
+  "naash-ir",
+  "arkhangai-muzei",
+  "bayankhongor-muzei",
+  "danzanravjaa-muzei",
+  "dornod-muzei",
+  "dundgovi-muzei",
+  "tuv-aimgiin-muzei",
+  "mongol-tuurgatan",
+  "kharkhorum-muzei",
+  "khushuu-tsaidam",
+  "khentii-muzei"
+ ],
+ "featured": [
+  {
+   "id": "aic-steppe-arena",
+   "name": "AIC Steppe Arena",
+   "category": "sport",
+   "types": [
+    "sports-hall"
+   ],
+   "region": "Улаанбаатар",
+   "district": "Хан-Уул",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-13"
+   },
+   "layoutId": "ice-arena"
+  },
+  {
+   "id": "ug-arena",
+   "name": "UG Arena",
+   "category": "sport",
+   "types": [
+    "sports-hall"
+   ],
+   "region": "Улаанбаатар",
+   "listing": {
+    "source": "ticket",
+    "status": "UNVERIFIED",
+    "checkedAt": null
+   },
+   "layoutId": "ug-arena"
+  },
+  {
+   "id": "rtsnk",
+   "name": "Оросын шинжлэх ухаан, соёлын төв (РЦНК)",
+   "category": "theatre",
+   "types": [
+    "theatre",
+    "cultural-center"
+   ],
+   "region": "Улаанбаатар",
+   "district": "Баянзүрх",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-13"
+   },
+   "layoutId": "rtsnk"
+  },
+  {
+   "id": "tuv-tsengeldekh",
+   "name": "Төв цэнгэлдэх хүрээлэн",
+   "category": "sport",
+   "types": [
+    "stadium"
+   ],
+   "region": "Улаанбаатар",
+   "district": "Хан-Уул",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-13"
+   },
+   "layoutId": "tuv-tsengeldekh"
+  },
+  {
+   "id": "asa-arena",
+   "name": "ASA Arena",
+   "category": "concert",
+   "types": [
+    "concert-hall",
+    "sports-hall"
+   ],
+   "region": "Улаанбаатар",
+   "district": "Сүхбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-13"
+   },
+   "layoutId": "concert"
+  },
+  {
+   "id": "duuri-bujgiin-teatr",
+   "name": "Улсын дуурь бүжгийн эрдмийн театр",
+   "category": "theatre",
+   "types": [
+    "opera"
+   ],
+   "region": "Улаанбаатар",
+   "district": "Сүхбаатар",
+   "listing": {
+    "source": "osm",
+    "status": "SOURCED",
+    "checkedAt": "2026-12-13"
+   },
+   "layoutId": "theatre"
+  }
+ ]
+}

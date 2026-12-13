@@ -5,7 +5,9 @@
  * yaw (радиан): 0 үед −z чиглэл (тайз) рүү харна; эерэг утга +x тийш эргэнэ.
  */
 export type LayoutKind = 'stadium' | 'arena' | 'concert' | 'theatre' | 'cinema' | 'exhibition' | 'banquet' | 'outdoor'
-export type LayoutId = LayoutKind | 'ice-arena'
+  | 'circular' | 'esports'
+/** Ерөнхий 10 загвар, мөсөн арена, гурван туршилтын газар. */
+export type LayoutId = LayoutKind | 'ice-arena' | 'ug-arena' | 'rtsnk' | 'tuv-tsengeldekh'
 
 /** DEMO — зохиомол геометр; APPROXIMATE — нийтийн эх сурвалжаас ойролцоолсон; VERIFIED — газар дээрх хэмжилттэй. */
 export type ModelStatus = 'DEMO' | 'APPROXIMATE' | 'VERIFIED'
@@ -59,8 +61,12 @@ export interface TablesShape {
   baseY: number
 }
 
+export type Tier = 'floor' | 'lower' | 'upper' | 'balcony' | 'box'
+
 export interface SectionDef {
   id: string
+  /** Давхар, түвшин. Тагт, VIP ложийг ялгана. */
+  tier: Tier
   sector: string
   name: string
   category: SeatCategory
@@ -69,13 +75,26 @@ export interface SectionDef {
   accessible?: string[]
 }
 
+export type StructureKind = 'pillar' | 'railing' | 'slab' | 'booth'
+
 /** Харагдац хаах хатуу биет (багана, хашлага, тагтны хавтан). */
 export interface StructureBox {
+  kind: StructureKind
   label: string
   center: Vec3
   size: Vec3
   yaw?: number
 }
+
+export interface Doorway {
+  id: string
+  label: string
+  kind: 'entrance' | 'exit'
+  position: Vec3
+}
+
+/** Гадаргуугийн зураас, материал. Зөвхөн дүрслэлд нөлөөлнө. */
+export type SurfaceLook = 'stage' | 'screen' | 'basketball' | 'ice' | 'football' | 'boxing' | 'ring' | 'mat'
 
 export interface FocusSurface {
   /** plane: босоо тайз/дэлгэц (нэг талаас харна); field: хэвтээ талбай (бүх талаас харна). */
@@ -85,6 +104,7 @@ export interface FocusSurface {
   height: number
   depth: number
   yaw?: number
+  look: SurfaceLook
 }
 
 /** Нэг арга хэмжээний тайз/талбайн байрлал. Нэг layout олон configuration-тай байж болно. */
@@ -106,6 +126,8 @@ export interface VenueLayout {
   evidence?: { sourceUrl: string; checkedAt: string; verifiedBy?: string }
   sections: SectionDef[]
   structures: StructureBox[]
+  /** Орц, гарц. Бодит зураглалгүй бол DEMO байрлал. */
+  doorways: Doorway[]
   configurations: EventConfiguration[]
 }
 
@@ -120,6 +142,8 @@ export interface Seat {
   number: number
   category: SeatCategory
   accessible: boolean
+  /** Хүртээмжтэй суудлын хажуугийн хамтрагчийн суудал. */
+  companion: boolean
   position: Vec3
   yaw: number
   eye: Vec3

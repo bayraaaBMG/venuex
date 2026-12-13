@@ -22,7 +22,7 @@
 | Фонт | Geologica, өөрөө host хийсэн | OFL-1.1 | Ө, Ү бүрэн; Google Fonts руу хүсэлт гарахгүй |
 | Validation | Zod 4 (зөвхөн dev) | MIT | Phase 2-т серверт ашиглана |
 | Тест | Vitest 5, Playwright 1.66, axe-core | MIT, Apache-2.0, MPL-2.0 | axe-core зөвхөн тестэд |
-| 360° (Phase 2) | Pannellum 2.5.7 эсвэл Photo Sphere Viewer 5 | MIT | Photo Sphere Viewer нь Three.js дээр суурилдаг тул аль хэдийн татсан санг дахин ашиглана |
+| 360°, GLB | Three.js өөрөө | MIT | Нэмэлт сангүйгээр хийсэн: 3D хуудсанд аль хэдийн татагддаг |
 
 Lighthouse-ийг devDependency болгоход `npm audit` 10 high эмзэг байдал мэдээлсэн тул оруулаагүй, `npx`-ээр түр ажиллуулна.
 
@@ -30,7 +30,7 @@ Lighthouse-ийг devDependency болгоход `npm audit` 10 high эмзэг 
 
 ### Vercel Hobby
 
-Зөвхөн **хувийн, арилжааны бус** хэрэглээнд ([эх сурвалж](https://vercel.com/docs/limits/fair-use-guidelines)). Зар сурталчилгаа, тасалбарын комисс, байгууллагын төлбөр авах болмогц Pro шаардлагатай. Код нь ердийн статик файл тул өөр host руу шилжихэд хялбар. Өөр host-ийн нөхцөлийг хараахан шалгаагүй.
+Зөвхөн **хувийн, арилжааны бус** хэрэглээнд ([эх сурвалж](https://vercel.com/docs/limits/fair-use-guidelines)). Зар сурталчилгаа, тасалбарын комисс, байгууллагын төлбөр авах болмогц Pro шаардлагатай. Код нь ердийн статик файл тул өөр host руу шилжихэд хялбар. Бусад host-ийн харьцуулалт: [HOSTING_COMPARISON.md](HOSTING_COMPARISON.md).
 
 ### Firebase Spark
 

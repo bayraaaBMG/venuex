@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { use, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { NotFound } from '../../app/NotFound'
 import { usePageMeta } from '../../app/usePageMeta'
@@ -6,13 +6,16 @@ import { useUrlState } from '../../app/useUrlState'
 import { Icon } from '../../components/Icon'
 import { ModelBadge, Note } from '../../components/ui'
 import { getVenue } from '../../data/venues'
-import { defaultSeat, getVenueModel, isLayoutId, openSeats, type VenueModel } from '../../engine/layouts'
-import type { Seat, SeatCategory } from '../../engine/types'
-import { seatMetrics, seatVisibility } from '../../engine/view'
+import { defaultSeat, isLayoutId, loadVenueModel, openSeats, pilotLayouts, type VenueModel } from '../../engine/layouts'
+import type { LayoutId, Seat, SeatCategory } from '../../engine/types'
+import { runs } from '../../engine/recommend'
+import { nearestExit, seatMetrics, seatVisibility } from '../../engine/view'
 import { bookingLinks } from '../../integrations/tickets/registry'
 import type { Venue } from '../../domain/types'
+import { Recommendations } from './Recommendations'
 import { SeatMap, type SeatFilter } from './SeatMap'
 import SeatViewer, { type SeatViewerHandle } from './SeatViewer'
+import '../../styles/viewer.css'
 import './seats.css'
 
 const MAX_COMPARED = 3
@@ -29,10 +32,13 @@ export default function SeatsPage() {
   const { venueId, layoutId } = useParams()
   const venue = getVenue(venueId)
   const id = venueId ? venue?.layoutId : layoutId
-  if (!isLayoutId(id ?? undefined)) return <NotFound />
+  const layout = id ?? undefined
+  if (!isLayoutId(layout)) return <NotFound />
   // key: өөр танхим руу шилжихэд дотоод төлөв цэвэрлэгдэнэ.
-  return <SeatPicker key={`${venueId}/${id}`} venue={venue} model={getVenueModel(id as Parameters<typeof getVenueModel>[0])} />
+  return <LoadedPicker key={`${venueId}/${layout}`} venue={venue} layout={layout} />
 }
+
+const LoadedPicker = ({ venue, layout }: { venue?: Venue; layout: LayoutId }) => <SeatPicker venue={venue} model={use(loadVenueModel(layout))} />
 
 function SeatPicker({ venue, model }: { venue?: Venue; model: VenueModel }) {
   const { layout, byCode } = model
@@ -44,6 +50,8 @@ function SeatPicker({ venue, model }: { venue?: Venue; model: VenueModel }) {
   const [snapshots, setSnapshots] = useState<Record<string, string>>({})
   const [sceneVersion, setSceneVersion] = useState(0)
   const viewer = useRef<SeatViewerHandle>(null)
+  /** Зургийг нь аль хэдийн хүссэн суудлууд. */
+  const captured = useRef(new Set<string>())
   const stage = useRef<HTMLDivElement>(null)
 
   const title = venue ? `${venue.name}: суудлын харагдац` : `${layout.name}: загвар танхим`
@@ -68,21 +76,19 @@ function SeatPicker({ venue, model }: { venue?: Venue; model: VenueModel }) {
   const select = (s: Seat) => update({ seat: s.code })
 
   const metrics = useMemo(() => seatMetrics(seat, config), [seat, config])
+  const exit = nearestExit(seat, layout.doorways)
   const visibility = useMemo(() => seatVisibility(seat, model.seats, config, layout.structures), [seat, model, config, layout])
 
   // Харьцуулах суудлуудын зургийг 3D бэлэн болсон үед нэг удаа авна.
   useEffect(() => {
     if (!sceneVersion) return
-    const missing = compared.filter((s) => !snapshots[`${config.id}/${s.code}`])
-    if (!missing.length) return
-    const added: Record<string, string> = {}
-    for (const s of missing) {
-      const image = viewer.current?.snapshot(s)
-      if (image) added[`${config.id}/${s.code}`] = image
+    for (const s of compared) {
+      const key = `${config.id}/${s.code}`
+      if (captured.current.has(key)) continue
+      captured.current.add(key)
+      viewer.current?.snapshot(s).then((image) => image && setSnapshots((all) => ({ ...all, [key]: image }))).catch(() => captured.current.delete(key))
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- гадаад систем (WebGL)-ээс зураг авч байна
-    if (Object.keys(added).length) setSnapshots((all) => ({ ...all, ...added }))
-  }, [compared, config, sceneVersion, snapshots])
+  }, [compared, config, sceneVersion])
 
   useEffect(() => {
     const onChange = () => setFullscreen(document.fullscreenElement === stage.current)
@@ -109,6 +115,7 @@ function SeatPicker({ venue, model }: { venue?: Venue; model: VenueModel }) {
 
   const inSection = seats.filter((s) => s.section === seat.section)
   const inRow = inSection.filter((s) => s.row === seat.row)
+  const together = runs(inRow).find((r) => r.includes(seat))!
   const section = layout.sections.find((s) => s.id === seat.section)!
   const rowWord = section.shape.type === 'tables' ? 'Ширээ' : 'Эгнээ'
   const seatName = (s: Seat) => `${layout.sections.find((x) => x.id === s.section)!.name}, ${s.row}-р ${rowWord.toLowerCase()}, ${s.number}-р суудал`
@@ -135,7 +142,9 @@ function SeatPicker({ venue, model }: { venue?: Venue; model: VenueModel }) {
         </div>
         {layout.status === 'DEMO' && (
           <Note>
-            {venue ? `Энэ бол «${layout.name}» төрлийн жишээ загвар. ${venue.name}-ийн бодит суудлын байрлал биш.` : 'Энэ бол жишээ загвар. Аль ч бодит танхимын хэмжилт биш.'}{' '}
+            {venue && pilotLayouts.includes(layout.id)
+              ? `Туршилтын DEMO загвар. ${venue.name}-ийн бодит суудлын байрлал биш: зураг төсөл, хэмжилт авсны дараа нарийвчилна.`
+              : venue ? `Энэ бол «${layout.name}» төрлийн жишээ загвар. ${venue.name}-ийн бодит суудлын байрлал биш.` : 'Энэ бол жишээ загвар. Аль ч бодит танхимын хэмжилт биш.'}{' '}
             Сул суудал, үнийн мэдээлэл агуулаагүй.
           </Note>
         )}
@@ -187,7 +196,7 @@ function SeatPicker({ venue, model }: { venue?: Venue; model: VenueModel }) {
         </div>
 
         <div className="map-panel">
-          <SeatMap seats={seats} config={config} structures={layout.structures} selected={seat} compared={compared} filter={filter} onSelect={select} />
+          <SeatMap seats={seats} config={config} structures={layout.structures} doorways={layout.doorways} status={layout.status} selected={seat} compared={compared} filter={filter} onSelect={select} />
           <div className="legend" role="group" aria-label="Суудлын ангиллаар шүүх">
             {filters.map((f) => (
               <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
@@ -231,6 +240,7 @@ function SeatPicker({ venue, model }: { venue?: Venue; model: VenueModel }) {
             <p className="muted row small">
               {categoryNames[seat.category]}
               {seat.accessible && <span className="badge info"><Icon name="wheelchair" />Хүртээмжтэй суудал</span>}
+              {seat.companion && <span className="badge info"><Icon name="people" />Хамтрагчийн суудал</span>}
             </p>
           </div>
           <div className="row">
@@ -246,11 +256,15 @@ function SeatPicker({ venue, model }: { venue?: Venue; model: VenueModel }) {
           <div><dt>Хажуу өнцөг</dt><dd>{metrics.horizontalAngle === null ? 'Бүх талаас' : degrees(metrics.horizontalAngle)}</dd></div>
           <div><dt>Харц</dt><dd>{vertical(metrics.verticalAngle)}</dd></div>
           <div><dt>Чөлөөтэй харагдах хэсэг</dt><dd data-testid="visibility">{visibility.visible}%</dd></div>
+          {exit && <div><dt>Ойрын гарц</dt><dd data-testid="exit">{metres(exit.distance)}</dd></div>}
+          <div><dt>Зэрэгцээ суудал</dt><dd>{together.length}</dd></div>
         </dl>
         <p className="small muted">
-          {blockers.length ? `Халхалж байгаа: ${blockers.join('; ')}.` : 'Загварт халхлах зүйл илрээгүй.'} Танхим дүүрэн, бүх үзэгч ижил өндөртэй гэж тооцов.
+          {blockers.length ? `Халхалж байгаа: ${blockers.join('; ')}.` : 'Загварт халхлах зүйл илрээгүй.'} Танхим дүүрэн, бүх үзэгч ижил өндөртэй гэж тооцов.{exit && ' Гарц хүртэлх зай нь шулуун шугамаар, DEMO байрлалаас.'}
         </p>
       </section>
+
+      <Recommendations model={model} config={config} seatName={seatName} onSelect={(s) => { select(s); setView('seat'); stage.current?.scrollIntoView({ block: 'center' }) }} />
 
       {compared.length > 0 && (
         <section className="stack" aria-labelledby="compare-title">

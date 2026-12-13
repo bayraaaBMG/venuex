@@ -16,7 +16,11 @@ for (const route of routes) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
     for (const theme of ['light', 'dark']) {
       await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme)
-      await page.waitForTimeout(250) // өнгөний transition дуусахыг хүлээнэ
+      // Өнгөний transition бодитоор дуусахыг хүлээнэ: ачаалалтай машинд тогтмол хугацаа хүрэлцдэггүй.
+      await page.evaluate(async () => {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+        await Promise.allSettled(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished))
+      })
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect(violations.map((v) => `${theme} ${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([])
     }
@@ -50,5 +54,15 @@ test('гар утсанд товч, холбоос хуруунд хүрэлцэ
         .map(({ r, name }) => `${name} ${Math.round(r.width)}×${Math.round(r.height)}`),
     )
     expect(small, route).toEqual([])
+  }
+})
+
+test('өргөн дэлгэцэд шүүлтүүрүүд зэрэгцэж байрлана', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Зөвхөн компьютер')
+  for (const route of ['/venues', '/map', '/events']) {
+    await page.goto(route)
+    await settle(page)
+    const tops = await page.locator('.filters > .field').evaluateAll((els) => els.slice(0, 2).map((el) => Math.round(el.getBoundingClientRect().bottom)))
+    expect(tops[0], route).toBe(tops[1])
   }
 })

@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, Navigate, useParams } from 'react-router'
 import { NotFound } from '../../app/NotFound'
 import { usePageMeta } from '../../app/usePageMeta'
 import { Icon } from '../../components/Icon'
 import { FavoriteButton, ModelBadge, SourceLine } from '../../components/ui'
 import { placeName } from '../../data/place'
-import { categoryLabels, getVenue, sources } from '../../data/venues'
+import { sources } from '../../data/labels'
+import { branches, getVenue, organizations } from '../../data/venues'
+import { typeLabel } from '../../domain/taxonomy'
 import type { Fact, Venue } from '../../domain/types'
 import { getLayout } from '../../engine/layouts'
 import { bookingLinks } from '../../integrations/tickets/registry'
@@ -16,8 +18,16 @@ const wheelchairLabels: Record<string, string> = {
   no: 'Тэргэнцэртэй хүн нэвтрэх боломжгүй',
 }
 
+const operationLabels = { active: 'Ажиллаж байгаа', closed: 'Бүрмөсөн хаагдсан', 'temporarily-closed': 'Түр хаалттай' }
+
+/** OSM opening_hours-ийн гараг, амралтын товчлолыг монголчилно. */
+const days: Record<string, string> = { Mo: 'Да', Tu: 'Мя', We: 'Лх', Th: 'Пү', Fr: 'Ба', Sa: 'Бя', Su: 'Ня', PH: 'баярын өдөр', off: 'амарна' }
+const hoursText = (v: string) => (v === '24/7' ? 'Өдөр бүр, 24 цаг' : v.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|off)\b/g, (d) => days[d]).replace(/;\s*/g, '; '))
+
 export default function VenuePage() {
-  const venue = getVenue(useParams().venueId)
+  const { venueId } = useParams()
+  const venue = getVenue(venueId)
+  if (venue && venue.id !== venueId) return <Navigate to={`/venues/${venue.id}`} replace />
   return venue ? <VenueDetail venue={venue} /> : <NotFound />
 }
 
@@ -44,6 +54,8 @@ function VenueDetail({ venue }: { venue: Venue }) {
   const query = encodeURIComponent(`${venue.name} ${venue.region} Монгол`)
   const hint = venue.hintSource && sources[venue.hintSource]
   const bookings = bookingLinks(venue)
+  const organization = organizations.find((o) => o.id === venue.organizationId)
+  const siblings = branches(venue)
 
   return (
     <div className="wrap page">
@@ -53,7 +65,8 @@ function VenueDetail({ venue }: { venue: Venue }) {
           <h1>{venue.name}</h1>
           <FavoriteButton venue={venue} withLabel />
         </div>
-        <p className="muted row"><Icon name={venue.category} />{categoryLabels[venue.category]}, {place}</p>
+        <p className="muted row"><Icon name={venue.category} />{venue.types.map(typeLabel).join(', ')}; {place}</p>
+        {venue.nameEn && venue.nameEn !== venue.name && <p className="muted small" lang="en">{venue.nameEn}</p>}
       </div>
 
       <div className="split">
@@ -65,9 +78,22 @@ function VenueDetail({ venue }: { venue: Venue }) {
               <dd>
                 <SourceLine fact={venue.listing} />
                 {venue.osmName && venue.osmName !== venue.name && <span className="small muted">OpenStreetMap дахь нэр: {venue.osmName}</span>}
+                {!!venue.aliases?.length && <span className="small muted">Өөр нэр: {venue.aliases.join(', ')}</span>}
+                {venue.autoClassified && <span className="small muted">Төрлийг нэр, шошгоор нь автоматаар тогтоосон.</span>}
                 {hint && <span className="small muted">Нэмэлт лавлагаа: <a href={hint.url} target="_blank" rel="noopener">{hint.name}</a></span>}
               </dd>
             </div>
+            <FactRow label="Ажиллаж буй эсэх" fact={venue.operation}>{(v) => operationLabels[v]}</FactRow>
+            {organization && (
+              <div>
+                <dt>Байгууллага</dt>
+                <dd>
+                  <span className="value">{organization.name}</span>
+                  <span className="small">Бусад салбар: {siblings.map((b, i) => <span key={b.id}>{i > 0 && ', '}<Link to={`/venues/${b.id}`}>{b.name}</Link></span>)}</span>
+                  <SourceLine fact={organization.listing} />
+                </dd>
+              </div>
+            )}
             <FactRow label="Хаяг" fact={venue.address}>{(v) => v}</FactRow>
             <FactRow label="Байршил" fact={venue.location}>
               {(v) => <Link to={`/map?venue=${venue.id}`}>{v.lat.toFixed(4)}, {v.lng.toFixed(4)} — зураг дээр харах</Link>}
@@ -76,8 +102,12 @@ function VenueDetail({ venue }: { venue: Venue }) {
             <FactRow label="Вэбсайт" fact={venue.website}>{(v) => <a href={v} target="_blank" rel="noopener">{new URL(v).hostname}</a>}</FactRow>
             <FactRow label="Утас" fact={venue.phone}>{(v) => <a href={`tel:${v.replace(/\s/g, '')}`}>{v}</a>}</FactRow>
             {venue.email && <FactRow label="И-мэйл" fact={venue.email}>{(v) => <a href={`mailto:${v}`}>{v}</a>}</FactRow>}
+            {venue.facebook && <FactRow label="Facebook" fact={venue.facebook}>{(v) => <a href={v} target="_blank" rel="noopener">Хуудас руу очих</a>}</FactRow>}
+            <FactRow label="Цагийн хуваарь" fact={venue.openingHours}>{hoursText}</FactRow>
             <FactRow label="Хүртээмж" fact={venue.wheelchair}>{(v) => wheelchairLabels[v] ?? v}</FactRow>
+            {venue.accessibleToilet && <FactRow label="Ариун цэврийн өрөө" fact={venue.accessibleToilet}>{(v) => (v === 'yes' || v === 'designated' ? 'Тэргэнцэрт тохирсон' : v === 'limited' ? 'Тэргэнцэрт хэсэгчлэн тохирсон' : 'Тэргэнцэрт тохироогүй')}</FactRow>}
           </dl>
+          <p className="small muted">Үнэ, зогсоол, нийтийн тээвэр, үйлчилгээ, хоол, хүүхдэд ээлтэй эсэх: тодорхойгүй. Энэ газрыг хариуцдаг бол <Link to={`/register?venue=${venue.id}`}>мэдээллээ баталгаажуулах</Link> хүсэлт бэлдээрэй.</p>
         </section>
 
         <div className="stack">

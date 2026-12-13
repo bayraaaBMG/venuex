@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { placeName } from '../data/place'
-import { categoryLabels, sources, statusLabels } from '../data/venues'
+import { sources, statusLabels } from '../data/labels'
+import { typeLabel } from '../domain/taxonomy'
 import type { FactStatus, Provenance, Venue } from '../domain/types'
 import type { ModelStatus } from '../engine/types'
 import { toggleFavorite, useFavorites } from '../features/favorites/store'
@@ -47,14 +48,14 @@ export function SourceLine({ fact }: { fact: Provenance }) {
     <span className="row small muted">
       <FactBadge status={fact.status} />
       <span>
-        <a href={source.url} target="_blank" rel="noopener">{source.name}</a>
+        {source.url ? <a href={source.url} target="_blank" rel="noopener">{source.name}</a> : source.name}
         {fact.checkedAt ? `, ${fact.checkedAt}` : ', огноо тэмдэглээгүй'}
       </span>
     </span>
   )
 }
 
-export function FavoriteButton({ venue, withLabel = false }: { venue: Venue; withLabel?: boolean }) {
+export function FavoriteButton({ venue, withLabel = false }: { venue: Pick<Venue, 'id' | 'name'>; withLabel?: boolean }) {
   const saved = useFavorites().includes(venue.id)
   return (
     <button
@@ -70,8 +71,10 @@ export function FavoriteButton({ venue, withLabel = false }: { venue: Venue; wit
   )
 }
 
+export type CardVenue = Pick<Venue, 'id' | 'name' | 'category' | 'types' | 'region' | 'soum' | 'district' | 'listing' | 'layoutId' | 'operation'>
+
 /** `heading`: хуудасны гарчгийн шатлалыг алгасахгүйн тулд h1-ийн шууд доор байвал h2 дамжуулна. */
-export function VenueCard({ venue, heading: Heading = 'h3' }: { venue: Venue; heading?: 'h2' | 'h3' }) {
+export function VenueCard({ venue, heading: Heading = 'h3' }: { venue: CardVenue; heading?: 'h2' | 'h3' }) {
   return (
     <article className="venue-card">
       <span className="category-mark">
@@ -82,9 +85,15 @@ export function VenueCard({ venue, heading: Heading = 'h3' }: { venue: Venue; he
           <Link to={`/venues/${venue.id}`}>{venue.name}</Link>
         </Heading>
         <p className="small muted">
-          {categoryLabels[venue.category]}, {placeName(venue)}
+          {typeLabel(venue.types[0])}, {placeName(venue)}
         </p>
-        <FactBadge status={venue.listing.status} />
+        <div className="row tight">
+          <FactBadge status={venue.listing.status} />
+          {venue.operation && venue.operation.value !== 'active' && (
+            <span className="badge warn"><Icon name="alert" />{venue.operation.value === 'closed' ? 'Хаагдсан' : 'Түр хаалттай'}</span>
+          )}
+          {venue.layoutId && <span className="badge"><Icon name="cube" />3D DEMO</span>}
+        </div>
       </div>
       <FavoriteButton venue={venue} />
     </article>
