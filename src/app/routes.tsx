@@ -1,16 +1,18 @@
 import { lazy } from 'react'
 import type { RouteObject } from 'react-router'
-import HomePage from '../features/home/HomePage'
 import { Layout } from './Layout'
 import { NotFound } from './NotFound'
 import { RouteError } from './RouteError'
 
+const HomePage = lazy(() => import('../features/home/HomePage'))
 const VenuesPage = lazy(() => import('../features/venues/VenuesPage'))
 const VenuePage = lazy(() => import('../features/venues/VenuePage'))
 const MapPage = lazy(() => import('../features/map/MapPage'))
 const SeatsPage = lazy(() => import('../features/seats/SeatsPage'))
 const EventsPage = lazy(() => import('../features/events/EventsPage'))
 const FavoritesPage = lazy(() => import('../features/favorites/FavoritesPage'))
+const RegisterPage = lazy(() => import('../features/register/RegisterPage'))
+const PanoramaPage = lazy(() => import('../features/panorama/PanoramaPage'))
 const AboutPage = lazy(() => import('../features/info/AboutPage'))
 const HelpPage = lazy(() => import('../features/info/HelpPage'))
 const PrivacyPage = lazy(() => import('../features/info/PrivacyPage'))
@@ -29,6 +31,8 @@ export const routes: RouteObject[] = [
       { path: 'map', element: <MapPage /> },
       { path: 'events', element: <EventsPage /> },
       { path: 'favorites', element: <FavoritesPage /> },
+      { path: 'register', element: <RegisterPage /> },
+      { path: 'panorama', element: <PanoramaPage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'help', element: <HelpPage /> },
       { path: 'privacy', element: <PrivacyPage /> },

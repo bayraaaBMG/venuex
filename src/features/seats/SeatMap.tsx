@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Icon } from '../../components/Icon'
 import { seatBounds } from '../../engine/geometry'
-import type { EventConfiguration, Seat, StructureBox } from '../../engine/types'
+import type { Doorway, EventConfiguration, ModelStatus, Seat, StructureBox } from '../../engine/types'
 
 export type SeatFilter = 'all' | Seat['category'] | 'accessible'
 export const matchesFilter = (s: Seat, f: SeatFilter) => f === 'all' || (f === 'accessible' ? s.accessible : s.category === f)
@@ -10,6 +10,8 @@ interface Props {
   seats: Seat[]
   config: EventConfiguration
   structures: StructureBox[]
+  doorways: Doorway[]
+  status: ModelStatus
   selected: Seat
   compared: Seat[]
   filter: SeatFilter
@@ -20,7 +22,7 @@ const MAX_ZOOM = 14
 const PADDING = 14
 
 /** Canvas дээрх 2D суудлын зураглал: олон мянган суудлыг гар утсанд гацалгүй зурна. */
-export function SeatMap({ seats, config, structures, selected, compared, filter, onSelect }: Props) {
+export function SeatMap({ seats, config, structures, doorways, status, selected, compared, filter, onSelect }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState({ w: 0, h: 0 })
   const [camera, setCamera] = useState({ zoom: 1, x: 0, y: 0 })
@@ -108,8 +110,14 @@ export function SeatMap({ seats, config, structures, selected, compared, filter,
 
     c.fillStyle = color('--line-strong')
     for (const s of structures) {
-      if (s.size.x > 5 || s.label.startsWith('Тагт')) continue
+      if (s.kind === 'slab' || s.kind === 'railing') continue
       rotated(s.center.x, s.center.z, s.yaw ?? 0, () => c.fillRect((-s.size.x / 2) * scale, (-s.size.z / 2) * scale, s.size.x * scale, s.size.z * scale))
+    }
+
+    c.fillStyle = color('--ok')
+    for (const d of doorways) {
+      const half = Math.max(3, 0.5 * scale)
+      c.fillRect(sx(d.position.x) - half, sy(d.position.z) - half, half * 2, half * 2)
     }
 
     const r = Math.max(1.1, 0.22 * scale)
@@ -161,7 +169,7 @@ export function SeatMap({ seats, config, structures, selected, compared, filter,
     c.setLineDash([])
     for (const s of compared) ring(s, null, Math.max(r + 3, 6))
     ring(selected, '#ff7a2f', Math.max(r * 1.25, 7))
-  }, [seats, config, structures, selected, compared, filter, view, size, theme])
+  }, [seats, config, structures, doorways, selected, compared, filter, view, size, theme])
 
   const toWorld = (x: number, y: number) => ({ x: (x - view.ox) / view.scale, z: (y - view.oy) / view.scale })
 
@@ -281,6 +289,7 @@ export function SeatMap({ seats, config, structures, selected, compared, filter,
         onPointerLeave={release}
         onKeyDown={onKeyDown}
       />
+      <span className="watermark">{status}</span>
       <div className="tool-stack">
         <button type="button" className="icon-button" aria-label="Зураглалыг томруулах" onClick={() => zoomAt(1.6)}><Icon name="plus" /></button>
         <button type="button" className="icon-button" aria-label="Зураглалыг жижигрүүлэх" onClick={() => zoomAt(1 / 1.6)}><Icon name="minus" /></button>

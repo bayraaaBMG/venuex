@@ -10,10 +10,10 @@ import { seatMetrics, seatVisibility } from '../../src/engine/view'
 /** Нүдний түвшинд байрлах 4 м өргөн нарийн дэлгэц: гараар тооцоолж шалгахад хялбар. */
 const screen: EventConfiguration = {
   id: 'test', name: 'Тест', focusLabel: 'Дэлгэц', closedSections: [],
-  focus: { type: 'plane', center: { x: 0, y: 1.2, z: 0 }, width: 4, height: 0.1, depth: 0.1 },
+  focus: { type: 'plane', center: { x: 0, y: 1.2, z: 0 }, width: 4, height: 0.1, depth: 0.1, look: 'screen' },
 }
 const seatAt = (x: number, z: number, y = 0): Seat => ({
-  id: `t/T-${x}-${z}`, code: `T-${x}-${z}`, sector: 'T', section: 'T', row: 1, number: 1, category: 'standard', accessible: false,
+  id: `t/T-${x}-${z}`, code: `T-${x}-${z}`, sector: 'T', section: 'T', row: 1, number: 1, category: 'standard', accessible: false, companion: false,
   position: { x, y, z }, yaw: 0, eye: { x, y: y + 1.2, z },
 })
 
@@ -31,7 +31,7 @@ describe('геометр', () => {
     expect(segmentHitsSphere(a, b, 0, 0, 12, 0.1)).toBe(false)
   })
   it('эргүүлсэн хайрцаг', () => {
-    const wall = { label: 'хана', center: { x: 0, y: 0, z: 5 }, size: { x: 4, y: 2, z: 0.2 } }
+    const wall = { kind: 'pillar' as const, label: 'хана', center: { x: 0, y: 0, z: 5 }, size: { x: 4, y: 2, z: 0.2 } }
     const a = { x: 1.5, y: 0, z: 10 }
     const b = { x: 1.5, y: 0, z: 0 }
     expect(segmentHitsBox(a, b, wall)).toBe(true)
@@ -79,7 +79,7 @@ describe('халхлалт', () => {
     expect(seatVisibility(viewer, [viewer, seatAt(0, 11)], screen, []).visible).toBe(100)
   })
   it('багана халхалж, нэрээ мэдээлнэ', () => {
-    const pillar = { label: 'Багана', center: { x: 0, y: 2, z: 5 }, size: { x: 1, y: 4, z: 1 } }
+    const pillar = { kind: 'pillar' as const, label: 'Багана', center: { x: 0, y: 2, z: 5 }, size: { x: 1, y: 4, z: 1 } }
     const v = seatVisibility(viewer, [viewer], screen, [pillar])
     expect(v.blockedByStructure).toBeGreaterThan(20)
     expect(v.obstacles).toEqual(['Багана'])

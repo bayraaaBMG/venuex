@@ -1,15 +1,17 @@
-import type { FocusSurface, LayoutKind } from '../engine/types'
+import type { FocusSurface } from '../engine/types'
+
+type Canvas = HTMLCanvasElement | OffscreenCanvas
+type Context = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D
 
 /** Тайз, дэлгэц, талбайн гадаргууг зурж, жишээ загвар гэдгийг дээр нь бичнэ. */
-export function drawFocusTexture(kind: LayoutKind, focus: FocusSurface, label: string): HTMLCanvasElement {
+export function drawFocusTexture(focus: FocusSurface, label: string): Canvas {
   const vertical = focus.type === 'plane' ? focus.height : focus.depth
   const scale = 1024 / Math.max(focus.width, vertical)
   const w = Math.round(focus.width * scale)
   const h = Math.round(vertical * scale)
-  const canvas = document.createElement('canvas')
-  canvas.width = w
-  canvas.height = h
-  const c = canvas.getContext('2d')!
+  // Worker дотор document байхгүй.
+  const canvas: Canvas = typeof document === 'undefined' ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h })
+  const c = canvas.getContext('2d') as Context
   const m = (metres: number) => metres * scale
   const line = (...points: [number, number][]) => {
     c.beginPath()
@@ -22,9 +24,43 @@ export function drawFocusTexture(kind: LayoutKind, focus: FocusSurface, label: s
     c.stroke()
   }
 
-  if (focus.type === 'field' && focus.center.y === 0 && focus.width > 10) {
-    const ice = focus.width === 30
-    const grass = kind === 'stadium'
+  if (focus.look === 'ring' || focus.look === 'mat') {
+    const mat = focus.look === 'mat'
+    c.fillStyle = mat ? '#3f7d4e' : '#17213b'
+    c.fillRect(0, 0, w, h)
+    const disc = (r: number, fill: string) => {
+      c.beginPath()
+      c.arc(w / 2, h / 2, m(r), 0, Math.PI * 2)
+      c.fillStyle = fill
+      c.fill()
+    }
+    const r = focus.width / 2
+    if (mat) {
+      disc(r * 0.9, '#d9b23c')
+      disc(r * 0.82, '#2f6b8f')
+    } else {
+      disc(r, '#b3372f')
+      disc(r * 0.94, '#c9a063')
+      disc(r * 0.3, '#b3372f')
+    }
+    demoLabel(c, label, w, h, m(1.1))
+    return canvas
+  }
+  if (focus.look === 'boxing') {
+    c.fillStyle = '#dfe6f2'
+    c.fillRect(0, 0, w, h)
+    c.lineWidth = m(0.3)
+    c.strokeStyle = '#2d62c4'
+    c.strokeRect(c.lineWidth / 2, c.lineWidth / 2, w - c.lineWidth, h - c.lineWidth)
+    c.fillStyle = '#c23b3b'
+    c.fillRect(0, 0, m(0.9), m(0.9))
+    c.fillRect(w - m(0.9), h - m(0.9), m(0.9), m(0.9))
+    demoLabel(c, label, w, h, m(0.6), '#0b1a36')
+    return canvas
+  }
+  if (focus.look === 'football' || focus.look === 'ice' || focus.look === 'basketball') {
+    const ice = focus.look === 'ice'
+    const grass = focus.look === 'football'
     c.fillStyle = grass ? '#3f8a4b' : ice ? '#e8f2fb' : '#c98d52'
     c.fillRect(0, 0, w, h)
     if (grass) {
@@ -58,7 +94,7 @@ export function drawFocusTexture(kind: LayoutKind, focus: FocusSurface, label: s
   }
 
   const gradient = c.createLinearGradient(0, 0, 0, h)
-  if (kind === 'cinema') {
+  if (focus.look === 'screen') {
     gradient.addColorStop(0, '#f2c9a0')
     gradient.addColorStop(0.55, '#e98a4e')
     gradient.addColorStop(1, '#1d3767')
@@ -76,11 +112,14 @@ export function drawFocusTexture(kind: LayoutKind, focus: FocusSurface, label: s
     line([w - x, 0], [w - x, h])
   }
   for (let y = h; y > 0; y -= m(1)) line([0, y], [w, y])
-  c.fillStyle = '#ffffff'
+  demoLabel(c, label, w, h, Math.min(w / 11, h / 3.5))
+  return canvas
+}
+
+function demoLabel(c: Context, label: string, w: number, h: number, size: number, fill = '#ffffff') {
+  c.fillStyle = fill
   c.textAlign = 'center'
   c.textBaseline = 'middle'
-  const size = Math.min(w / 11, h / 3.5)
   c.font = `650 ${size}px 'Geologica Variable', system-ui, sans-serif`
   c.fillText(`${label} · DEMO`, w / 2, h / 2)
-  return canvas
 }

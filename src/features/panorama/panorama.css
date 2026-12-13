@@ -1,0 +1,7 @@
+.media-stage { position: relative; height: min(68dvh, 640px); min-height: 360px; border-radius: var(--radius-l); overflow: hidden; background: var(--navy-950); }
+.media-stage .empty { position: absolute; inset: 0; align-content: center; border: 0; color: #fff; }
+.media-stage .empty p { color: #c5d2ec; }
+.media-progress { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center; color: #c5d2ec; pointer-events: none; }
+.media-progress progress { width: 220px; accent-color: var(--orange); }
+.hotspot { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 99px; background: rgb(7 20 48 / 82%); color: #fff; font-size: 0.875rem; pointer-events: none; white-space: nowrap; }
+button.hotspot { min-height: 44px; border: 2px solid var(--orange); cursor: pointer; pointer-events: auto; }

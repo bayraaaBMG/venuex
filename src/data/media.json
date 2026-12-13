@@ -1,0 +1,179 @@
+{
+  "coordinateSystem": {
+    "unit": "metre",
+    "up": "y",
+    "handedness": "right",
+    "forward": "-z"
+  },
+  "panoramas": [
+    {
+      "id": "theatre-parter",
+      "title": "Жишээ театр: партерын төв",
+      "width": 4096,
+      "height": 2048,
+      "eye": {
+        "x": 0.5599,
+        "z": 9.7421,
+        "y": 1.7
+      },
+      "look": {
+        "yaw": -0.0574,
+        "pitch": 0.2071
+      },
+      "hotspots": [
+        {
+          "yaw": -0.0574,
+          "pitch": 0.2071,
+          "label": "Тайз"
+        },
+        {
+          "yaw": -3.0805,
+          "pitch": 0.0327,
+          "label": "Орц A"
+        },
+        {
+          "yaw": -1.7421,
+          "pitch": 0.0192,
+          "label": "Гарц B"
+        },
+        {
+          "yaw": 1.7552,
+          "pitch": 0.0207,
+          "label": "Гарц C"
+        },
+        {
+          "yaw": -2.2027,
+          "pitch": 0.3458,
+          "label": "Гарц D"
+        },
+        {
+          "yaw": 2.2413,
+          "pitch": 0.3622,
+          "label": "Гарц E"
+        },
+        {
+          "yaw": -2.8994,
+          "pitch": 0.4973,
+          "label": "Шилжих: тагт",
+          "targetId": "theatre-balcony"
+        }
+      ],
+      "version": 1,
+      "file": "/media/theatre-parter-v1.webp",
+      "sizeBytes": 121876,
+      "sha256": "9fe05c7cb7f4516eb844244452dd96e8814ba73f8aea5941764a98d49b1ec8e6",
+      "author": "VenueX",
+      "license": "VenueX-ийн engine-ээс үүсгэсэн DEMO зураглал",
+      "createdAt": "2026-12-13",
+      "layoutId": "theatre",
+      "status": "DEMO",
+      "projection": "equirectangular"
+    },
+    {
+      "id": "theatre-balcony",
+      "title": "Жишээ театр: тагт",
+      "width": 4096,
+      "height": 2048,
+      "eye": {
+        "x": -1.9586,
+        "z": 19.936,
+        "y": 7.4
+      },
+      "look": {
+        "yaw": 0.0979,
+        "pitch": -0.1802
+      },
+      "hotspots": [
+        {
+          "yaw": 0.0979,
+          "pitch": -0.1802,
+          "label": "Тайз"
+        },
+        {
+          "yaw": 1.0843,
+          "pitch": -1.1814,
+          "label": "Орц A"
+        },
+        {
+          "yaw": -1.0404,
+          "pitch": -0.3478,
+          "label": "Гарц B"
+        },
+        {
+          "yaw": 1.1484,
+          "pitch": -0.2857,
+          "label": "Гарц C"
+        },
+        {
+          "yaw": -1.6093,
+          "pitch": 0.0663,
+          "label": "Гарц D"
+        },
+        {
+          "yaw": 1.5999,
+          "pitch": 0.0501,
+          "label": "Гарц E"
+        },
+        {
+          "yaw": 0.2422,
+          "pitch": -0.4973,
+          "label": "Шилжих: партерын төв",
+          "targetId": "theatre-parter"
+        }
+      ],
+      "version": 1,
+      "file": "/media/theatre-balcony-v1.webp",
+      "sizeBytes": 83864,
+      "sha256": "3a3f7be9acd4cc670bfd8a7eda9fbcb46511d7a946b67c118623ce552b3a704f",
+      "author": "VenueX",
+      "license": "VenueX-ийн engine-ээс үүсгэсэн DEMO зураглал",
+      "createdAt": "2026-12-13",
+      "layoutId": "theatre",
+      "status": "DEMO",
+      "projection": "equirectangular"
+    }
+  ],
+  "models": [
+    {
+      "id": "theatre-model",
+      "title": "Жишээ театрын GLB загвар",
+      "anchors": [
+        {
+          "id": "theatre-parter",
+          "label": "партерын төв",
+          "seatCode": "B-6-6",
+          "position": {
+            "x": 0.5599,
+            "z": 9.7421,
+            "y": 1.7
+          },
+          "yaw": -0.0574,
+          "pitch": 0.2071
+        },
+        {
+          "id": "theatre-balcony",
+          "label": "тагт",
+          "seatCode": "E-1-19",
+          "position": {
+            "x": -1.9586,
+            "z": 19.936,
+            "y": 7.4
+          },
+          "yaw": 0.0979,
+          "pitch": -0.1802
+        }
+      ],
+      "version": 1,
+      "file": "/media/theatre-model-v1.glb",
+      "sizeBytes": 373112,
+      "sha256": "6eec141eec6478ca9131a75b1462baa6814550b8c259e8d4c40bfc2b6935af5b",
+      "author": "VenueX",
+      "license": "VenueX-ийн engine-ээс үүсгэсэн DEMO зураглал",
+      "createdAt": "2026-12-13",
+      "layoutId": "theatre",
+      "status": "DEMO",
+      "format": "glb",
+      "scale": 1
+    }
+  ]
+}

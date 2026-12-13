@@ -1,0 +1,672 @@
+{
+ "license": "CC0-1.0",
+ "retrievedAt": "2026-12-13T02:39:16.213Z",
+ "items": {
+  "Q559620": {
+   "mn": "Улсын дуурь бүжгийн эрдмийн театр",
+   "en": "National Academic Theatre of Opera and Ballet of Mongolia",
+   "lat": 47.91861,
+   "lng": 106.91972,
+   "website": "http://www.opera-ballet.mn"
+  },
+  "Q625912": {
+   "mn": "Монгол Улсын Үндэсний Номын Сан",
+   "en": "National Library of Mongolia",
+   "lat": 47.92686,
+   "lng": 106.93067,
+   "website": "http://www.nationallibrary.mn"
+  },
+  "Q932232": {
+   "en": "Altai Tavan Bogd National Park",
+   "lat": 48.55,
+   "lng": 88.61667
+  },
+  "Q1266074": {
+   "mn": "Горхи Тэрэлжийн байгалийн цогцолборт газар",
+   "en": "Gorkhi-Terelj National Park",
+   "lat": 48.1502,
+   "lng": 107.57601
+  },
+  "Q1451543": {
+   "mn": "Төв цэнгэлдэх хүрээлэн",
+   "en": "National Sports Stadium",
+   "lat": 47.90214,
+   "lng": 106.91625,
+   "capacity": 20000
+  },
+  "Q1533528": {
+   "mn": "Говь гурван сайхан",
+   "en": "Gobi Gurvansaikhan National Park",
+   "lat": 43.80273,
+   "lng": 101.58966
+  },
+  "Q1638795": {
+   "mn": "МХХ Хөлбөмбөгийн төв",
+   "en": "MFF Football Centre",
+   "lat": 47.9,
+   "lng": 106.91611,
+   "capacity": 3500
+  },
+  "Q1639106": {
+   "mn": "Хустайн байгалийн цогцолборт газар",
+   "en": "Khustain Nuruu National Park",
+   "lat": 47.7,
+   "lng": 105.9
+  },
+  "Q2093410": {
+   "mn": "Чойжин ламын сүм музей",
+   "en": "Choijin Lama Temple",
+   "lat": 47.915,
+   "lng": 106.91833,
+   "website": "http://www.templemuseum.mn/"
+  },
+  "Q2154011": {
+   "mn": "Монгол бөхийн өргөө",
+   "en": "Bökhiin Örgöö",
+   "lat": 47.91792,
+   "lng": 106.93528,
+   "capacity": 2500
+  },
+  "Q2154176": {
+   "mn": "Монголын үндэсний түүхийн музей",
+   "en": "National Museum of Mongolia",
+   "lat": 47.9208,
+   "lng": 106.915,
+   "website": "http://nationalmuseum.mn"
+  },
+  "Q2154295": {
+   "mn": "«Хархорум» музей",
+   "en": "Kharakhorum Museum",
+   "lat": 47.1953,
+   "lng": 102.8393
+  },
+  "Q2154359": {
+   "mn": "Байгалийн Түүхийн Музей",
+   "en": "Natural History Museum",
+   "lat": 47.9235,
+   "lng": 106.90578,
+   "website": "http://www.naturemuseum.mn"
+  },
+  "Q131578743": {
+   "en": "Museum of Dundgovi Province",
+   "lat": 45.76797,
+   "lng": 106.27347
+  },
+  "Q131583787": {
+   "mn": "Архангай аймгийн музей",
+   "en": "Museum of Arkhangai Province",
+   "lat": 47.48067,
+   "lng": 101.45219
+  },
+  "Q131620712": {
+   "en": "Museum of Zavkhan Province",
+   "lat": 47.74183,
+   "lng": 96.84647
+  },
+  "Q131696362": {
+   "mn": "Булган аймгийн музей",
+   "en": "Museum of Bulgan Province",
+   "lat": 48.814,
+   "lng": 103.53228
+  },
+  "Q131706865": {
+   "mn": "Монгол-Японы төв",
+   "en": "Mongolia–Japan Center",
+   "lat": 47.92317,
+   "lng": 106.92031,
+   "website": "https://japan-center.edu.mn/?locale=en"
+  },
+  "Q131830882": {
+   "mn": "Баян-Өлгий аймгийн Б.Ахтаны нэрэмжит төв номын сан",
+   "en": "Central Library of Bayan-Ölgii Province",
+   "lat": 48.96711,
+   "lng": 89.96744
+  },
+  "Q131871869": {
+   "en": "Museum of Uvs Province",
+   "lat": 49.98336,
+   "lng": 92.06303
+  },
+  "Q133828030": {
+   "mn": "Залуучууд театр",
+   "en": "Youth Theater",
+   "lat": 49.46372,
+   "lng": 105.95731
+  },
+  "Q133933816": {
+   "en": "Govi-Altai Central Stadium",
+   "lat": 46.36981,
+   "lng": 96.23917
+  },
+  "Q133971682": {
+   "mn": "Дорнод Aймгийн Tөв Hомын Cан",
+   "en": "Central Library of Dornod Province",
+   "lat": 48.06989,
+   "lng": 114.52475,
+   "website": "https://dornod-library.mn/"
+  },
+  "Q133971711": {
+   "en": "Central Library of Dornogovi Province",
+   "lat": 44.89219,
+   "lng": 110.1375
+  },
+  "Q134006733": {
+   "mn": "Морин Хуур Цогцолбор",
+   "en": "Morin Khuur Complex",
+   "lat": 49.47528,
+   "lng": 105.94783
+  },
+  "Q134886273": {
+   "mn": "Cоёлын Tөв",
+   "en": "Cultural Center (Kharkhorin)",
+   "lat": 47.19119,
+   "lng": 102.82581
+  },
+  "Q135650722": {
+   "mn": "Хэнтий аймгийн музей",
+   "en": "Khentii Province Museum",
+   "lat": 47.32389,
+   "lng": 110.65978
+  },
+  "Q135650727": {
+   "mn": "Цагдаагийн Музей",
+   "en": "Police Museum"
+  },
+  "Q136061645": {
+   "mn": "Астропарк",
+   "en": "Astropark",
+   "lat": 47.92114,
+   "lng": 106.95431,
+   "capacity": 70
+  },
+  "Q136221007": {
+   "mn": "Уран барималч Ч.Дашзэвэгийн гэр музей",
+   "en": "Dashzeveg Chimid Art Museum"
+  },
+  "Q137969507": {
+   "mn": "Баянхонгор аймгийн музей",
+   "en": "Museum of Bayankhongor Province",
+   "lat": 46.19583,
+   "lng": 100.72364
+  },
+  "Q138011115": {
+   "mn": "Дорнод аймгийн музей",
+   "en": "Dornod Province museum"
+  },
+  "Q138011122": {
+   "mn": "Завхан аймгийн музей",
+   "en": "Zavkhan Province museum"
+  },
+  "Q138011126": {
+   "mn": "Говь-Алтай аймгийн музей",
+   "en": "Govi-Altai Province museum"
+  },
+  "Q131424861": {
+   "en": "Ulaanbaatar Park",
+   "lat": 47.91086,
+   "lng": 106.91792
+  },
+  "Q131444119": {
+   "mn": "Өвөрхангай аймгийн музей",
+   "en": "Museum of Övörkhangai Province",
+   "lat": 46.26378,
+   "lng": 102.7795
+  },
+  "Q131446813": {
+   "mn": "Төв аймгийн музей",
+   "en": "Museum of Töv Province",
+   "lat": 47.70614,
+   "lng": 106.95017
+  },
+  "Q131573195": {
+   "mn": "Дархан-Уул Аймгийн Музей",
+   "en": "Museum of Darkhan-Uul Province",
+   "lat": 49.46069,
+   "lng": 105.96767
+  },
+  "Q131573204": {
+   "en": "Museum of Govi-Altai Province",
+   "lat": 46.37497,
+   "lng": 96.26089
+  },
+  "Q2368924": {
+   "mn": "Улаанбаатар хотын музей",
+   "en": "Ulaanbaatar City Museum",
+   "lat": 47.91806,
+   "lng": 106.93583
+  },
+  "Q2370206": {
+   "mn": "Занабазарын нэрэмжит Дүрслэх урлагийн музей",
+   "en": "Fine Arts Zanabazar Museum",
+   "lat": 47.9202,
+   "lng": 106.9097,
+   "website": "http://www.zanabazarfam.mn/"
+  },
+  "Q4155958": {
+   "mn": "Биеийн тамир спортын ордон",
+   "en": "Buyant Ukhaa Sport Palace",
+   "lat": 47.85444,
+   "lng": 106.78417,
+   "website": "http://www.sport.gov.mn/",
+   "capacity": 5045
+  },
+  "Q4165218": {
+   "mn": "Рерихийн гэр музей (Улаанбаатар)",
+   "en": "Roerich's Shambala Museum",
+   "lat": 47.91789,
+   "lng": 106.95686,
+   "website": "http://www.roerichmongolia.org/house_project.html"
+  },
+  "Q4165428": {
+   "mn": "Ханддорж вангийн өргөө",
+   "en": "Mansion Complex of H.E. Chin Van Mr. Handdorj",
+   "lat": 47.914,
+   "lng": 106.9093
+  },
+  "Q4334956": {
+   "en": "Onon-Balj National Park",
+   "lat": 49.24667,
+   "lng": 111.75806
+  },
+  "Q4438171": {
+   "en": "Erdenet Sports Centre",
+   "lat": 49.0278,
+   "lng": 104.044
+  },
+  "Q4499886": {
+   "en": "Khorgo-Terkhiin Tsagaan Nuur National Park",
+   "lat": 48.17083,
+   "lng": 99.72222
+  },
+  "Q4503069": {
+   "en": "Tsambagarav Uul National Park",
+   "lat": 48.671,
+   "lng": 90.96
+  },
+  "Q6899648": {
+   "mn": "Улсын Драмын Эрдмийн Театр",
+   "en": "National Academic Drama Theatre",
+   "lat": 47.91464,
+   "lng": 106.9144
+  },
+  "Q6899660": {
+   "mn": "Монголын театрын музей",
+   "en": "Mongolian Theatre Museum",
+   "lat": 47.91953,
+   "lng": 106.91975,
+   "website": "https://mongoliantheatremuseum.com/"
+  },
+  "Q7537479": {
+   "en": "Sky Resort",
+   "lat": 47.90553,
+   "lng": 106.97422
+  },
+  "Q7572030": {
+   "mn": "Соёмбо кино театр",
+   "en": "Soyombo Movie Theater",
+   "lat": 47.9128,
+   "lng": 106.845,
+   "website": "http://www.soyombo.mn/"
+  },
+  "Q7900494": {
+   "mn": "Өргөө Синема",
+   "en": "Urgoo Cinema",
+   "lat": 47.9233,
+   "lng": 106.875,
+   "website": "http://www.urgoo.mn/"
+  },
+  "Q10877904": {
+   "mn": "Улаанбаатар Хотын Төв Номын Сан",
+   "en": "Ulaanbaatar Public Library",
+   "lat": 47.91353,
+   "lng": 106.90861,
+   "website": "http://www.pl.ub.gov.mn/"
+  },
+  "Q10926251": {
+   "mn": "Олон улсын оюун ухааны музей",
+   "en": "International Intellectual Museum",
+   "lat": 47.91758,
+   "lng": 106.94178
+  },
+  "Q5926577": {
+   "lat": 47.9138,
+   "lng": 106.922
+  },
+  "Q11310473": {},
+  "Q16605707": {
+   "lat": 49.4916,
+   "lng": 105.912
+  },
+  "Q18409713": {},
+  "Q25631625": {
+   "mn": "Хан Хэнтий Аварга"
+  },
+  "Q111128419": {},
+  "Q125847313": {
+   "lat": 46.6769,
+   "lng": 113.27832
+  },
+  "Q16998259": {
+   "en": "Mt.Bogd Golf Course",
+   "lat": 47.882,
+   "lng": 107.044
+  },
+  "Q17034430": {
+   "mn": "Монгол Цэргийн Музей",
+   "en": "Mongolian Military Museum",
+   "lat": 47.9226,
+   "lng": 106.9533
+  },
+  "Q17034485": {
+   "en": "National Art Gallery of Mongolia",
+   "lat": 47.91969,
+   "lng": 106.92122
+  },
+  "Q17034528": {
+   "en": "Museum of Mongolian Costumes"
+  },
+  "Q17059451": {
+   "mn": "Монголын Үндэсний Цирк",
+   "en": "ASA Arena",
+   "lat": 47.91202,
+   "lng": 106.90729,
+   "website": "http://circus.mn/"
+  },
+  "Q19600184": {
+   "en": "Urgoo Cinema",
+   "lat": 47.92333,
+   "lng": 106.87472,
+   "website": "https://www.urgoo.mn/"
+  },
+  "Q19615122": {
+   "mn": "Г.К.Жуковын гэр музей",
+   "en": "Marshall Zhukov House Museum",
+   "lat": 47.91797,
+   "lng": 106.953
+  },
+  "Q24036677": {
+   "en": "Khar Us Nuur National Park",
+   "lat": 48.03333,
+   "lng": 92.28333
+  },
+  "Q24068744": {
+   "en": "Khuvsgul National Park",
+   "lat": 51.1,
+   "lng": 100.5
+  },
+  "Q25631559": {
+   "mn": "Хэлмэгдэгсэдийн музей",
+   "en": "Memorial Museum of Victims of Political Repression",
+   "lat": 47.91522,
+   "lng": 106.92061
+  },
+  "Q25632809": {
+   "mn": "Жонон хар",
+   "en": "Jonon Khar Morin Khuur Museum",
+   "lat": 47.92543,
+   "lng": 106.93584
+  },
+  "Q28163465": {
+   "en": "Erchim Stadium",
+   "lat": 47.88897,
+   "lng": 106.79754
+  },
+  "Q28163470": {
+   "en": "Erdenet Stadium",
+   "lat": 49.0265,
+   "lng": 104.0489,
+   "capacity": 3000
+  },
+  "Q31188106": {
+   "mn": "Хөшөө Цайдам Музей",
+   "en": "Göktürk Museum",
+   "lat": 47.56058,
+   "lng": 102.84122
+  },
+  "Q36142164": {
+   "mn": "Тэнгис Kино Tеатр",
+   "en": "Tengis Movie Theater",
+   "lat": 47.92138,
+   "lng": 106.90554,
+   "website": "https://www.tengis.mn/"
+  },
+  "Q48790878": {
+   "en": "G-Mobile Arena",
+   "lat": 47.8553,
+   "lng": 106.7893
+  },
+  "Q55641210": {
+   "en": "National Defense University"
+  },
+  "Q56302229": {
+   "mn": "Монголын төмөр замын түүхийн музей",
+   "en": "Mongolian Railway History Museum",
+   "lat": 47.90811,
+   "lng": 106.90877
+  },
+  "Q56302237": {
+   "mn": "Монголын Үлэг Гүрвэлийн Төв Музей",
+   "en": "Central Museum of Dinosaurs of Mongolia",
+   "lat": 47.9234,
+   "lng": 106.9057
+  },
+  "Q57384757": {
+   "mn": "13-р зуун цогцолбор",
+   "en": "13th Century Complex",
+   "lat": 47.57336,
+   "lng": 107.79453
+  },
+  "Q64867608": {
+   "en": "ALDAR Sport Complex"
+  },
+  "Q64867610": {
+   "en": "National Football Indoor Stadium",
+   "lat": 47.90005,
+   "lng": 106.91627
+  },
+  "Q65066205": {
+   "mn": "Степпе Арена - Мөсөн өргөө",
+   "en": "AIC Steppe Arena",
+   "lat": 47.84755,
+   "lng": 106.79306,
+   "website": "https://steppearena.mn/el/",
+   "capacity": 3600
+  },
+  "Q65406855": {
+   "mn": "Соёлын Төв Өргөө",
+   "en": "Central Cultural Palace",
+   "lat": 47.91956,
+   "lng": 106.91964,
+   "website": "http://stu.ub.gov.mn/"
+  },
+  "Q75678797": {
+   "en": "National Sport Center",
+   "lat": 47.90053,
+   "lng": 106.91552
+  },
+  "Q89626391": {
+   "en": "Tarvagatai Nuruu National Park",
+   "lat": 48,
+   "lng": 97.5
+  },
+  "Q91282280": {
+   "en": "Khangai Nuruu National Park",
+   "lat": 47.2,
+   "lng": 101.4
+  },
+  "Q91289948": {
+   "en": "Khan-Khokhi Khyargas Mountain National Park",
+   "lat": 49.42,
+   "lng": 94.79
+  },
+  "Q92251438": {
+   "en": "Har Us Nuur National Park",
+   "lat": 48.3,
+   "lng": 92.74
+  },
+  "Q95000721": {
+   "en": "Ikh Bogd Uul National Park",
+   "lat": 45,
+   "lng": 100.3
+  },
+  "Q95001944": {
+   "en": "Bulgan Gol-Ikh Ongog National Park",
+   "lat": 46.1,
+   "lng": 91.16
+  },
+  "Q95927289": {
+   "en": "Ulaagchinii Khar Nuur National Park",
+   "lat": 48.37,
+   "lng": 95.62
+  },
+  "Q95936402": {
+   "en": "Munkhkhairkhan National Park",
+   "lat": 47,
+   "lng": 92.5
+  },
+  "Q97097225": {
+   "en": "National Statistics Office of Mongolia",
+   "website": "http://www.1212.mn/"
+  },
+  "Q97263144": {
+   "mn": "Монголын угсаатны зүйн гэр музей",
+   "en": "Mongolian Ethnographic Ger Museum",
+   "lat": 47.86319,
+   "lng": 106.83733
+  },
+  "Q97263274": {
+   "mn": "Нөмрөгийн ДЦГ",
+   "en": "Numrug National Park",
+   "lat": 46.88042,
+   "lng": 119.54869
+  },
+  "Q106935944": {
+   "en": "Inner Mongolia Library"
+  },
+  "Q107342012": {
+   "en": "Khalkhgol Victory Museum",
+   "lat": 47.6334,
+   "lng": 118.6154
+  },
+  "Q110014267": {
+   "mn": "Үндэсний соёл амралтын хүрээлэн",
+   "en": "National Amusement Park",
+   "lat": 47.90986,
+   "lng": 106.92192
+  },
+  "Q110363011": {
+   "mn": "Данзанравжаа судлалын музей",
+   "en": "Danzanravjaa Museum",
+   "lat": 44.89279,
+   "lng": 110.13935
+  },
+  "Q115217177": {
+   "mn": "Баян-Өлгий аймгийн музей",
+   "en": "Bayan-Ölgii Aimag Museum"
+  },
+  "Q116986730": {
+   "en": "My Mongolia Park Stadium",
+   "lat": 49.46383,
+   "lng": 105.95467,
+   "capacity": 1700
+  },
+  "Q120021719": {
+   "mn": "Чингис Хаан хаад язгууртны музей",
+   "en": "Chinggis Khaan National Museum",
+   "lat": 47.92253,
+   "lng": 106.91492,
+   "website": "https://chinggismuseum.com/en"
+  },
+  "Q121811400": {
+   "mn": "Баян-Өлгий аймгийн музей",
+   "en": "Museum of Bayan-Ulgii Province",
+   "lat": 48.96953,
+   "lng": 89.97036
+  },
+  "Q121811438": {
+   "en": "Museum of Selenge Province",
+   "lat": 50.31933,
+   "lng": 106.49953
+  },
+  "Q123347067": {
+   "mn": "Монгол Арт Галерейн",
+   "en": "Mongol Art Gallery",
+   "lat": 47.90453,
+   "lng": 106.94881,
+   "website": "https://www.mongolartgallery.mn/eng"
+  },
+  "Q125065762": {
+   "en": "Mongol63 Raceway",
+   "lat": 47.77511,
+   "lng": 107.36044
+  },
+  "Q125930332": {
+   "en": "G.K. Zhukov Museum",
+   "lat": 48.06378,
+   "lng": 114.50789
+  },
+  "Q126125101": {
+   "mn": "МУИС-ийн Номын сан",
+   "en": "National University of Mongolia Library",
+   "lat": 47.92275,
+   "lng": 106.92058,
+   "website": "https://catalog.num.edu.mn/"
+  },
+  "Q128795563": {
+   "mn": "Эрднэсийн Хүрээ",
+   "en": "Erdenesiin Khuree",
+   "lat": 47.19694,
+   "lng": 102.83583,
+   "website": "https://www.erdenesiin-khuree.com/"
+  },
+  "Q129260826": {
+   "en": "Gobi Museum of Nature and History",
+   "lat": 43.58383,
+   "lng": 104.42661
+  },
+  "Q129260932": {
+   "en": "Word Financial History Museum",
+   "lat": 47.91597,
+   "lng": 106.91908
+  },
+  "Q130272275": {
+   "mn": "Миний Монгол Цэцэрлэгт Xүрээлэн",
+   "en": "My Mongolia Park",
+   "lat": 49.46594,
+   "lng": 105.95039,
+   "website": "https://parkdarkhan.mn/"
+  },
+  "Q130272333": {
+   "en": "Darkhan-Uul Museum",
+   "lat": 49.46069,
+   "lng": 105.96767
+  },
+  "Q130272393": {
+   "en": "National Museum of Natural Sciences",
+   "lat": 47.88319,
+   "lng": 106.94219
+  },
+  "Q130279280": {
+   "en": "Darkhan Central Library",
+   "lat": 49.46414,
+   "lng": 105.95725
+  },
+  "Q130279325": {
+   "en": "Darkhan 50 Complex",
+   "lat": 49.46336,
+   "lng": 105.96406
+  },
+  "Q130382522": {
+   "mn": "Оросын Шинжлэх Ухаан Соёлын Төв",
+   "en": "Russian Science and Culture Center",
+   "lat": 47.92625,
+   "lng": 106.93528
+  },
+  "Q131416188": {
+   "mn": "Үндэсний цэцэрлэгт хүрээлэн",
+   "en": "National Garden Park",
+   "lat": 47.90028,
+   "lng": 106.94333
+  }
+ }
+}

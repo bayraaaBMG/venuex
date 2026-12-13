@@ -7,7 +7,8 @@ export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 45_000,
   expect: { timeout: 10_000 },
-  workers: 3,
+  // 3D тест бүр 1 ГБ орчим санах ой авна: 8 ГБ RAM-тай компьютерт WORKERS=1.
+  workers: Number(process.env.WORKERS ?? 2),
   forbidOnly: !!process.env.CI,
   reporter: [['list']],
   use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure' },

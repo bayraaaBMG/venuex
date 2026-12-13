@@ -1,6 +1,6 @@
 # Өгөгдлийн сангийн загвар
 
-**Төлөв: загвар, validation бэлэн. Өгөгдлийн сан хараахан үүсгээгүй.** Phase 1 статик JSON ашиглана.
+**Төлөв: загвар, validation бэлэн. Өгөгдлийн сан хараахан үүсгээгүй.** Апп статик JSON ашиглана.
 
 Талбар бүрийн нарийн тодорхойлолт, шалгалт: [`src/domain/schema.ts`](../src/domain/schema.ts) (Zod). Доорх нь холбоос, эрх, зохион байгуулалт.
 
@@ -9,6 +9,9 @@
 | Collection | Гол холбоос | Тайлбар |
 |---|---|---|
 | `venues` | → organizations | Баримт бүр `{value, source, status, checkedAt}` |
+| `buildings` | → venues, organizations | Нэг газрын барилга |
+| `halls` | → buildings, venueLayouts | Танхим, багтаамж |
+| `venueImages` | → venues | Зөвшөөрлийн лавлагаа заавал |
 | `venueModels` | → venues | 3D файл (procedural, GLB), лиценз, төлөв |
 | `venueLayouts` | → venues | Суудлын схемийн хувилбар |
 | `sections` | → venueLayouts | Сектор |
@@ -28,6 +31,8 @@
 | `reviews` | → users, venues, seats? | Нийтлэхийн өмнө хянана |
 | `accessibility` | → venues | Хүртээмж, эх сурвалжтай |
 | `dataSources` | | Нэр, URL, лиценз |
+| `changeRequests` | → organizations, venues, users | Байгууллагын хүсэлт: ноорог → илгээсэн → хянаж буй → зөвшөөрсөн, татгалзсан |
+| `organizationClaims` | → organizations, venues | Газраа өмчлөх хүсэлт |
 | `verificationRecords` | → дурын entity | Төлөв өөрчилсөн түүх |
 | `auditLogs` | → users | Зөвхөн нэмнэ, засахгүй |
 
@@ -39,7 +44,7 @@
 - `live` провайдерт гэрээ; панорамад зөвшөөрөл.
 - Дуусах цаг эхлэхээс хойш. Үнэ бүхэл төгрөг. Нэг түгжээнд 1–10 суудал.
 
-Phase 1-ийн 156 газрыг энэ schema-аар тестээр шалгадаг.
+501 газрыг энэ schema-аар тестээр шалгадаг. Мэдэхгүй талбарыг хоосон орхино, таамаглаж бөглөхгүй.
 
 ## Эрхийн бүтэц
 
@@ -56,12 +61,14 @@ Phase 1-ийн 156 газрыг энэ schema-аар тестээр шалгад
 | reviews | У нийтэлсэн | Б (Ө) | У | У | У, Б |
 | users | — | У, Б (Ө)³ | Ө | Ө | У, Б |
 | organizations | У нэр, төлөв | У нэр, төлөв | Б (Г)³ | Б (Г)³ | У, Б |
+| changeRequests, organizationClaims | — | Ө: үүсгэх, татах | Ө, Г | Ө, Г | У, шийдэх⁴ |
 | verificationRecords | У | У | У | У | У, нэмэх |
 | auditLogs | — | — | — | — | У² |
 
 ¹ Засвар нь шууд OFFICIAL, VERIFIED болохгүй; админ баталгаажуулна.
 ² Зөвхөн сервер бичнэ. Хөтчөөс хэн ч, админ ч шууд бичихгүй.
 ³ `role`, `organizationIds`, `verified` талбарыг өөрөө өөрчилж чадахгүй.
+⁴ Өөрийн илгээсэн хүсэлтийг админ ч өөрөө шийдэхгүй. Дүрэм: `src/domain/moderation.ts`.
 
 ## Давхар борлуулалтаас хамгаалах
 

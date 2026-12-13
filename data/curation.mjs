@@ -197,30 +197,30 @@ export const facts = {
 
 /** OSM-д бичигдсэн боловч CHECKED_AT өдөр хариу өгөөгүй (DNS олдоогүй) вэбсайтууд. Хэрэглэгчид харуулахгүй. */
 export const deadWebsites = [
+  'https://mongoliantheatremuseum.com/', // домэйны хугацаа дууссан, 2026-12-13
   'https://gec.mn/movies',
   'http://www.circusmongolia.mn',
   'http://museum.khovd.mn',
   'https://nhm.gov.mn/',
   'https://tsagaandarium.org/',
   'http://www.zanabazarfam.mn',
+  'https://www.sport.gov.mn/', // гэрчилгээ нь өөр домэйных
+  'https://www.opera-ballet.mn',
+  'https://www.naturemuseum.mn',
+  'https://www.jslgolf.mn',
+  'https://www.altaitravel.mn/',
+  'https://nomkhur.mn',
+  'https://www.tsagaangol.com/booking',
+  'https://stu.ub.gov.mn/', // холболт тогтоогүй
+  'https://www.pl.ub.gov.mn/',
 ]
-
-/** Ангиллаас гарах анхдагч 3D загвар (бүгд DEMO). null = суудлын зураглал хамаарахгүй. */
-export const layoutByCategory = {
-  sport: 'arena',
-  concert: 'concert',
-  theatre: 'theatre',
-  culture: 'theatre',
-  cinema: 'cinema',
-  museum: 'exhibition',
-  'event-hall': 'banquet',
-  park: 'outdoor',
-  entertainment: null,
-}
 
 /** Байгууламж тус бүрийн загварын онцгой тохиргоо (slug эсвэл OSM ref-ээр). */
 export const layoutOverrides = {
-  'tuv-tsengeldekh': 'stadium',
+  // Гурван туршилтын газар: нэршил, зохион байгуулалт нь өөрийнх, хэмжээс нь DEMO.
+  'tuv-tsengeldekh': 'tuv-tsengeldekh',
+  'ug-arena': 'ug-arena',
+  rtsnk: 'rtsnk',
   'aic-steppe-arena': 'ice-arena',
   'way/236503067': 'ice-arena',
   'node/3931685857': 'exhibition',
@@ -228,3 +228,61 @@ export const layoutOverrides = {
   'way/1548549558': 'stadium',
   'node/4565165789': 'concert',
 }
+
+/** Хуучин жагсаалтад OSM холбоосгүй байсан, 2-р үе шатанд байршлаар нь таньсан газрууд. */
+export const legacyRefs = {
+  rtsnk: 'way/219766686',
+  'khuukhdiin-ordon': 'way/155470317',
+  'mongol-tuurgatan': 'way/798408096',
+  'ulaanbaatar-palas': 'way/177861219',
+  'bayankhongor-muzei': 'way/1160592162',
+}
+
+/** Нэг объект болох нь тогтоогдсон бичлэг: устгасан id → үлдсэн id. Хуучин холбоос ажилласаар байна. */
+export const mergedIds = {
+  'bayankhongoriin-tuukh-ugsaatnii-muzei': 'bayankhongor-muzei',
+}
+
+/** Wikidata (CC0) бичлэгийг манай газартай гараар холбосон нь. Нэр, байршлаар автоматаар таарсныг энд бичихгүй. */
+export const wikidataLinks = {
+  Q1451543: 'tuv-tsengeldekh', Q17059451: 'asa-arena', Q4155958: 'buyant-ukhaa', Q65066205: 'aic-steppe-arena', Q2154011: 'bukhiin-urguu',
+  Q65406855: 'soyoliin-tuv-urguu', Q135650722: 'khentii-muzei', Q110363011: 'danzanravjaa-muzei', Q131446813: 'tuv-aimgiin-muzei',
+  Q137969507: 'bayankhongor-muzei', Q130382522: 'rtsnk', Q559620: 'duuri-bujgiin-teatr', Q6899648: 'dramiin-teatr', Q6899660: 'teatriin-muzei',
+  Q2093410: 'choijin-lam', Q2154176: 'undesnii-muzei', Q2154359: 'baigaliin-tuukhiin-muzei', Q120021719: 'chinggis-khaan-muzei',
+  Q2154295: 'kharkhorum-muzei', Q31188106: 'khushuu-tsaidam', Q131583787: 'arkhangai-muzei', Q131578743: 'dundgovi-muzei',
+  Q625912: 'way/862121656', Q28163470: 'way/178171214', Q126125101: 'way/386177910', Q131620712: 'way/224054624', Q133971682: 'way/223292023',
+  Q133971711: 'way/533736893', Q134886273: 'way/892948962', Q4165428: 'way/222320738', Q16998259: 'node/6354792446', Q19615122: 'way/219975812',
+  Q121811438: 'node/4504832231', Q128795563: 'way/1075506545', Q130272333: 'node/5819670555', Q130279325: 'way/853180807',
+  Q130272275: 'node/5762799937', Q125847313: 'way/222612684',
+}
+
+/** OSM-д олдоогүй, Wikidata-д координаттай байсан газрууд: [Q, монгол нэр, төрлүүд]. */
+export const fromWikidata = [
+  ['Q131706865', 'Монгол-Японы төв', ['cultural-center']],
+  ['Q131830882', 'Баян-Өлгий аймгийн Б.Ахтаны нэрэмжит төв номын сан', ['library']],
+  ['Q131871869', 'Увс аймгийн музей', ['museum']],
+  ['Q133933816', 'Говь-Алтай аймгийн төв цэнгэлдэх', ['stadium']],
+  ['Q131573204', 'Говь-Алтай аймгийн музей', ['museum']],
+  ['Q4165218', 'Рерихийн гэр музей', ['museum']],
+  ['Q7537479', 'Sky Resort', ['resort']],
+  ['Q25632809', 'Жонон хар морин хуурын музей', ['museum']],
+  ['Q28163465', 'Эрчим цэнгэлдэх хүрээлэн', ['stadium']],
+  ['Q97263144', 'Монголын угсаатны зүйн гэр музей', ['museum']],
+  ['Q116986730', 'My Mongolia Park Stadium', ['stadium']],
+  ['Q123347067', 'Монгол Арт Галерей', ['gallery']],
+  ['Q125065762', 'Mongol63 Raceway', ['motor-sport']],
+  ['Q125930332', 'Г.К.Жуковын музей (Дорнод)', ['museum']],
+  ['Q129260826', 'Говийн байгаль, түүхийн музей', ['museum']],
+  ['Q130279280', 'Дархан-Уул аймгийн төв номын сан', ['library']],
+]
+
+/** Нэг нэр, нэг сайтаар үйлчилдэг сүлжээ. Салбар бүр тусдаа venue хэвээр. */
+export const organizations = [
+  {
+    id: 'urguu-cinema', name: 'Өргөө кинотеатр', website: 'https://www.urgoo.mn/',
+    venues: ['urguu-kino', 'node/2492506137', 'node/5006215122', 'way/767462267', 'way/819731780'],
+  },
+]
+
+/** Нүүр хуудсанд онцлох, 3D загвартай газрууд. */
+export const featured = ['aic-steppe-arena', 'ug-arena', 'rtsnk', 'tuv-tsengeldekh', 'asa-arena', 'duuri-bujgiin-teatr']

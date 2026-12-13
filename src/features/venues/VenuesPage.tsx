@@ -4,56 +4,25 @@ import { usePageMeta } from '../../app/usePageMeta'
 import { useUrlState } from '../../app/useUrlState'
 import { Icon } from '../../components/Icon'
 import { EmptyState, VenueCard } from '../../components/ui'
-import { categories, categoryLabels, districts, filterVenues, regions } from '../../data/venues'
+import { filterKeys, filterVenues, readFilter } from '../../data/venues'
+import { VenueFilters } from './Filters'
 
 const PAGE_SIZE = 24
 
 export default function VenuesPage() {
   usePageMeta('Үзвэр, үйлчилгээний газрууд', 'Монголын 21 аймаг, нийслэлийн театр, музей, кино, спортын байгууламжийг нэр, ангилал, байршлаар хайх лавлах.')
   const [params, update] = useUrlState()
-  const get = (key: string) => params.get(key) ?? ''
-  const filter = { q: get('q'), category: get('category'), region: get('region'), district: get('district') }
+  const filter = readFilter(params)
   const found = filterVenues(filter)
   const key = params.toString()
   const [page, setPage] = useState({ key, count: PAGE_SIZE })
   const limit = page.key === key ? page.count : PAGE_SIZE // шүүлт өөрчлөгдөхөд эхнээс нь харуулна
-
-  const set = (name: string, value: string) =>
-    update({ [name]: value, ...(name === 'region' && { district: null }) })
-  const clear = () => update({ q: null, category: null, region: null, district: null })
+  const clear = () => update(Object.fromEntries(filterKeys.map((k) => [k, null])))
 
   return (
     <div className="wrap page">
       <h1>Үзвэр, үйлчилгээний газрууд</h1>
-      <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
-        <label className="field wide">
-          Хайх
-          <input type="search" value={filter.q} onChange={(e) => set('q', e.target.value)} placeholder="Газрын нэр, аймаг, дүүрэг" />
-        </label>
-        <label className="field">
-          Ангилал
-          <select value={filter.category} onChange={(e) => set('category', e.target.value)}>
-            <option value="">Бүх ангилал</option>
-            {categories.map((c) => <option key={c} value={c}>{categoryLabels[c]}</option>)}
-          </select>
-        </label>
-        <label className="field">
-          Аймаг, нийслэл
-          <select value={filter.region} onChange={(e) => set('region', e.target.value)}>
-            <option value="">Бүх байршил</option>
-            {regions.map((r) => <option key={r}>{r}</option>)}
-          </select>
-        </label>
-        {filter.region === 'Улаанбаатар' && (
-          <label className="field">
-            Дүүрэг
-            <select value={filter.district} onChange={(e) => set('district', e.target.value)}>
-              <option value="">Бүх дүүрэг</option>
-              {districts.map((d) => <option key={d}>{d}</option>)}
-            </select>
-          </label>
-        )}
-      </form>
+      <VenueFilters filter={filter} update={update} />
 
       <div className="row between">
         <p role="status" className="muted">{found.length} газар олдлоо</p>

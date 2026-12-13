@@ -2,13 +2,14 @@ import { useEffect, useEffectEvent, useImperativeHandle, useRef, useState, type 
 import { EmptyState } from '../../components/ui'
 import type { VenueModel } from '../../engine/layouts'
 import type { EventConfiguration, Seat } from '../../engine/types'
-import type { SceneView, SeatScene } from '../../scene/SeatScene'
+import { startScene, type Remote } from '../../scene/host'
+import type { SceneView, SeatApi } from '../../scene/protocol'
 
 export interface SeatViewerHandle {
   turn(yaw: number, pitch?: number): void
   zoom(factor: number): void
   reset(): void
-  snapshot(seat: Seat): string | null
+  snapshot(seat: Seat): Promise<string | null>
 }
 
 interface Props {
@@ -24,55 +25,67 @@ interface Props {
   ref: Ref<SeatViewerHandle>
 }
 
+/** Текст, 2D зураг дэлгэцэнд гарч, хөтөч сул болсны дараа. */
+const afterPaint = () =>
+  new Promise<void>((resolve) =>
+    requestAnimationFrame(() => setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(() => resolve(), { timeout: 1500 }) : resolve()))),
+  )
+
+const toDataUrl = (blob: Blob) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as string)
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(blob)
+  })
+
 /** Three.js-ийг хуудасны текст зурагдсаны дараа татна: эхний дэлгэц (LCP) хурдан гарна. */
 export default function SeatViewer({ model, config, seat, view, people, label, onPick, onReady, ref }: Props) {
   const container = useRef<HTMLDivElement>(null)
-  const [scene, setScene] = useState<SeatScene | null>(null)
+  const [scene, setScene] = useState<Remote<SeatApi> | null>(null)
   const [isReady, setReadyState] = useState(false)
   const [failed, setFailed] = useState(false)
-  const pick = useEffectEvent(onPick)
+  const pick = useEffectEvent((code: string) => {
+    const picked = model.byCode.get(code)
+    if (picked) onPick(picked)
+  })
   const ready = useEffectEvent(onReady)
 
   useEffect(() => {
-    let disposed = false
-    let instance: SeatScene | null = null
-    import('../../scene/SeatScene')
-      .then(({ SeatScene }) => {
-        if (disposed || !container.current) return
-        instance = new SeatScene(container.current, {
-          onPick: (s) => pick(s),
-          onReady: () => {
+    const stop = new AbortController()
+    afterPaint()
+      .then(() =>
+        startScene('seat', container.current!, (event) => {
+          if (event.type === 'pick') pick(event.code)
+          if (event.type === 'lost') setFailed(true)
+          if (event.type === 'ready') {
             setReadyState(true)
             ready()
-          },
-          reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
-        })
-        instance.canvas.addEventListener('webglcontextlost', () => setFailed(true))
-        setScene(instance)
-      })
+          }
+        }, stop.signal),
+      )
+      .then(setScene)
       .catch((error: unknown) => {
+        if (stop.signal.aborted) return
         console.warn('3D харагдац эхэлсэнгүй', error)
-        if (!disposed) setFailed(true)
+        setFailed(true)
       })
-    return () => {
-      disposed = true
-      instance?.dispose()
-    }
+    return () => stop.abort()
   }, [])
 
   // Дараалал чухал: загвар → суудал → горим.
-  useEffect(() => scene?.setModel(model, config), [scene, model, config])
-  useEffect(() => scene?.setSeat(seat), [scene, model, config, seat])
-  useEffect(() => scene?.setView(view), [scene, view])
-  useEffect(() => scene?.setPeopleVisible(people), [scene, people])
+  useEffect(() => void scene?.setModel(model.layout.id, config.id), [scene, model, config])
+  useEffect(() => void scene?.setSeat(seat.code), [scene, model, config, seat])
+  useEffect(() => void scene?.setView(view), [scene, view])
+  useEffect(() => void scene?.setPeopleVisible(people), [scene, people])
 
   useImperativeHandle(
     ref,
     () => ({
-      turn: (yaw, pitch) => scene?.turn(yaw, pitch),
-      zoom: (factor) => scene?.zoom(factor),
-      reset: () => scene?.reset(),
-      snapshot: (s) => (scene && !failed ? scene.snapshot(s) : null),
+      turn: (yaw, pitch) => void scene?.turn(yaw, pitch),
+      zoom: (factor) => void scene?.zoom(factor),
+      reset: () => void scene?.reset(),
+      snapshot: async (s) => (scene && !failed ? toDataUrl(await scene.snapshot(s.code, 480, 300)) : null),
     }),
     [scene, failed],
   )

@@ -60,7 +60,7 @@ test('хурдан дараалсан шүүлт алдагдахгүй, хай�
 test('суудал солих, тайз солих, халхлалт, харьцуулалт, холбоос хуваалцах', async ({ page }) => {
   await page.goto('/venues/dramiin-teatr/seats')
   await sceneReady(page)
-  await expect(page.getByText('DEMO загвар')).toBeVisible()
+  await expect(page.getByText('DEMO загвар', { exact: true })).toBeVisible()
   await expect(page.getByText(/бодит суудлын байрлал биш/)).toBeVisible()
   const first = await sceneImage(page)
 
@@ -153,7 +153,7 @@ test('2D зураглал: дарах, гараар шилжих, шүүх, то
   await map.focus()
   await page.keyboard.press('ArrowDown')
   await expect(seat).not.toHaveText(clicked!)
-  await page.getByRole('button', { name: 'Хүртээмжтэй' }).click()
+  await page.getByRole('group', { name: 'Суудлын ангиллаар шүүх' }).getByRole('button', { name: 'Хүртээмжтэй' }).click()
   await page.keyboard.press('Tab')
   await map.focus()
   await page.keyboard.press('ArrowDown')
@@ -218,4 +218,100 @@ test('тасалбарын холбоос албан ёсны сайт руу, �
   const link = page.getByRole('link', { name: 'AIC Steppe Arena дээр шалгах' })
   await expect(link).toHaveAttribute('href', /^https:\/\/www\.steppearena\.mn\//)
   for (const a of await page.locator('a[target="_blank"]').all()) await expect(a).toHaveAttribute('rel', /noopener/)
+})
+
+test('нүүр хуудасны нэгдсэн хайлт ангилал, аймагтай хамт ажиллана', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('searchbox').fill('музей')
+  await page.getByLabel('Байршил').selectOption('Өмнөговь')
+  await page.getByRole('button', { name: 'Хайх' }).click()
+  await expect(page).toHaveURL((url) => url.pathname === '/venues' && url.searchParams.get('region') === 'Өмнөговь' && url.searchParams.get('q') === 'музей')
+  await expect(page.getByRole('status')).toHaveText(/^[1-9]\d* газар олдлоо$/)
+})
+
+test('туршилтын арена: тайзны 5 тохиргоо, танхим хооронд хуудас сэргээлгүй шилжих', async ({ page }) => {
+  await page.goto('/venues/ug-arena/seats')
+  await sceneReady(page)
+  await expect(page.getByText(/бодит суудлын байрлал биш/)).toBeVisible()
+  const config = page.getByLabel('Тайзны байрлал')
+  expect(await config.locator('option').count()).toBe(5)
+  const seen = new Set<string>([await sceneImage(page)])
+  for (const value of ['centre-stage', 'side-stage']) {
+    await config.selectOption(value)
+    seen.add(await sceneImage(page))
+  }
+  expect(seen.size).toBe(3)
+  // Хуудас дахин ачаалалгүй өөр танхим нээх: өмнөх Worker хаагдаж, шинэ загвар гарна.
+  await page.evaluate(() => { (window as unknown as { kept: boolean }).kept = true })
+  await page.locator('.logo').click()
+  await page.getByRole('link', { name: 'Дугуй арена' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Дугуй арена')
+  await sceneReady(page)
+  expect(await page.evaluate(() => (window as unknown as { kept?: boolean }).kept)).toBe(true)
+  expect(page.workers().length).toBeLessThanOrEqual(1)
+})
+
+test('суудлын зөвлөмж → 3D харагдац', async ({ page }) => {
+  await page.goto('/halls/rtsnk')
+  await sceneReady(page)
+  await page.getByRole('button', { name: 'Гарцад ойр' }).click()
+  await page.getByRole('button', { name: 'Суудал олох' }).click()
+  const first = page.getByTestId('recommendations').getByRole('button').first()
+  const name = (await first.locator('strong').textContent())!
+  await first.click()
+  await expect(page.getByTestId('selected-seat')).toHaveText(name)
+  await expect(page.getByTestId('exit')).toHaveText(/^\d+\.\d м$/)
+  await expect(page.locator('.scene canvas')).toBeInViewport()
+})
+
+test('360: татах, эргүүлэх, цэгээр шилжих, GLB загвар', async ({ page }) => {
+  await page.goto('/panorama')
+  await sceneReady(page)
+  await expect(page.locator('.media-stage .watermark')).toHaveText('DEMO')
+  await expect(page.locator('.hotspot', { hasText: 'Тайз' })).toBeVisible()
+  const first = await sceneImage(page)
+  await page.locator('.scene').focus()
+  for (let i = 0; i < 25; i++) await page.keyboard.press('ArrowRight')
+  expect(await sceneImage(page)).not.toBe(first)
+  await page.getByRole('button', { name: 'Шилжих: тагт' }).click()
+  await expect(page).toHaveURL(/view=theatre-balcony/)
+  await sceneReady(page)
+  await page.getByRole('button', { name: 'GLB загвар' }).click()
+  await sceneReady(page)
+  const model = await sceneImage(page)
+  await page.getByRole('button', { name: 'тагт', exact: true }).click()
+  expect(await sceneImage(page)).not.toBe(model)
+})
+
+test('арга хэмжээ: DEMO хуанли, газрын зураг, календараас танхим руу', async ({ page }) => {
+  await page.goto('/events')
+  await expect(page.getByText('Үндэсний их баяр наадам')).toBeVisible()
+  await page.getByRole('button', { name: 'DEMO жишээ' }).click()
+  await expect(page.getByText('Үндэсний их баяр наадам')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Хуанли' }).click()
+  const title = page.getByRole('heading', { level: 2, name: /оны \d+-р сар/ })
+  const before = await title.textContent()
+  await page.getByRole('button', { name: 'Дараагийн сар' }).click()
+  await expect(title).not.toHaveText(before!)
+})
+
+test.describe('3D-гүй хөтөч', () => {
+  test('Worker дотор WebGL ажиллахгүй бол үндсэн урсгал, тэр нь ч болохгүй бол 2D', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop-chromium', 'Нөхцөлийг хиймлээр үүсгэдэг тул нэг хөтөч хангалттай')
+    await page.addInitScript(() => Object.defineProperty(window, 'Worker', { value: undefined }))
+    await page.goto('/halls/cinema')
+    await sceneReady(page)
+    expect(page.workers()).toHaveLength(0)
+
+    const other = await page.context().newPage()
+    await other.addInitScript(() => {
+      Object.defineProperty(window, 'Worker', { value: undefined })
+      HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, {
+        apply: (target, self, args) => (String(args[0]).startsWith('webgl') ? null : Reflect.apply(target, self, args)),
+      })
+    })
+    await other.goto('/halls/cinema')
+    await expect(other.getByText('3D харагдац нээгдсэнгүй')).toBeVisible({ timeout: 20_000 })
+    await expect(other.getByTestId('visibility')).toHaveText(/%$/)
+  })
 })

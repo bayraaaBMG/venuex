@@ -1,139 +1,109 @@
 import {
-  AmbientLight, BoxGeometry, BufferGeometry, CanvasTexture, Color, DirectionalLight, DoubleSide, Group, HemisphereLight,
-  InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PerspectiveCamera,
-  PlaneGeometry, Quaternion, Raycaster, SRGBColorSpace, Scene, SphereGeometry, Vector2, Vector3, WebGLRenderer,
+  AmbientLight, Color, DirectionalLight, HemisphereLight, InstancedMesh, MathUtils, Matrix4, PerspectiveCamera, Quaternion, Raycaster, Scene, Spherical, Vector2, Vector3,
+  WebGLRenderer,
 } from 'three'
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { HEAD_RADIUS, SHOULDER_DROP, SHOULDER_RADIUS, seatBounds } from '../engine/geometry'
-import { openSeats, type VenueModel } from '../engine/layouts'
-import type { EventConfiguration, LayoutKind, Seat, SeatCategory } from '../engine/types'
-import { drawFocusTexture } from './focusTexture'
+import { getVenueModel, type VenueModel } from '../engine/layouts'
+import type { EventConfiguration, LayoutId, Seat } from '../engine/types'
+import { SEAT_COLORS, buildHall, type Hall } from './hall'
+import type { BenchmarkResult, SceneEvent, SceneView, SeatApi, Surface } from './protocol'
 
-export type SceneView = 'seat' | 'overview'
-
-const SEAT_COLORS: Record<SeatCategory, number> = { vip: 0xe0a92e, standard: 0x3f74d9, economy: 0x7787a8 }
 const SELECTED = 0xff7a2f
-const OUTDOOR: LayoutKind[] = ['stadium', 'outdoor']
 const DEFAULT_FOV = 50
 const FOV_RANGE = [22, 78] as const
 const TRANSITION_MS = 650
+/** Хөдөлгөөний үед кадр удааширвал нягтралыг шаталж бууруулна; зогсоход бүрэн чанараар дахин зурна. */
+const QUALITY = [1, 0.75, 0.5]
+const SLOW_FRAME_MS = 34
+const FAST_FRAME_MS = 15
+const SETTLE_MS = 180
 
 /**
- * Суудлын 3D орчин. React-аас хамаарахгүй; зөвхөн өөрчлөлт гарсан үед зурна (гар утасны батарей хэмнэнэ).
+ * Суудлын 3D орчин. DOM, React-аас хамаарахгүй тул Worker дотор ажиллана (host.ts).
+ * Зөвхөн өөрчлөлт гарсан үед зурна: гар утасны батарей хэмнэнэ.
  */
-export class SeatScene {
+export class SeatScene implements SeatApi {
   private renderer: WebGLRenderer
   private scene = new Scene()
-  private camera = new PerspectiveCamera(DEFAULT_FOV, 1.6, 0.05, 900)
-  private controls: OrbitControls
-  private hall = new Group()
-  private chairs: InstancedMesh | null = null
-  private people: InstancedMesh | null = null
-  private seats: Seat[] = []
-  private seatIndex = new Map<string, number>()
+  private camera = new PerspectiveCamera(DEFAULT_FOV, 1.6, 0.05, 1500)
+  private hall: Hall | null = null
+  private model: VenueModel | null = null
   private config: EventConfiguration | null = null
   private selected: Seat | null = null
   private view: SceneView = 'seat'
   private showPeople = true
+  private hidden = false
   private look = { yaw: 0, pitch: 0 }
   private seatFov = DEFAULT_FOV
+  private target = new Vector3()
   private frame = 0
-  private compileTimer = 0
+  private compileTimer: ReturnType<typeof setTimeout> | null = null
+  private settleTimer: ReturnType<typeof setTimeout> | undefined
+  private quality = 0
+  private lastFrame = 0
+  private frameTime = 16
+  /** Зогссон үед бүрэн чанараар зурсан: дараагийн хөдөлгөөнд бууруулсан түвшин рүү буцна. */
+  private restoreRatio = false
   private transition: { from: Vector3; fromQ: Quaternion; fromFov: number; start: number } | null = null
-  private pointers = new Map<number, Vector2>()
-  private moved = 0
-  private pinch = 0
-  private resizeObserver: ResizeObserver
-  private container: HTMLElement
-  private onPick: (seat: Seat) => void
-  private onReady: () => void
-  private reducedMotion: boolean
-  readonly canvas: HTMLCanvasElement
+  private surface: Surface
+  private emit: (event: SceneEvent) => void
+  private disposed = false
 
-  constructor(container: HTMLElement, options: { onPick: (seat: Seat) => void; onReady: () => void; reducedMotion: boolean }) {
-    this.container = container
-    this.onPick = options.onPick
-    this.onReady = options.onReady
-    this.reducedMotion = options.reducedMotion
-    this.renderer = new WebGLRenderer({ antialias: true, powerPreference: 'low-power' })
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    // Shader-ийн төлөвийг синхрон асуух нь үндсэн урсгалыг блоклодог.
+  constructor(surface: Surface, emit: (event: SceneEvent) => void) {
+    this.surface = surface
+    this.emit = emit
+    this.renderer = new WebGLRenderer({ canvas: surface.canvas, antialias: surface.ratio < 2, powerPreference: 'low-power' })
+    this.renderer.setPixelRatio(surface.ratio)
+    // Shader-ийн төлөвийг синхрон асуух нь GPU-г хүлээж зогсоодог.
     this.renderer.debug.checkShaderErrors = import.meta.env.DEV
-    this.canvas = this.renderer.domElement
-    this.canvas.style.touchAction = 'none'
-    container.append(this.canvas)
+    ;(surface.canvas as EventTarget).addEventListener('webglcontextlost', () => !this.disposed && emit({ type: 'lost' }))
 
     this.scene.add(new HemisphereLight(0xe8f0ff, 0x1a2238, 1.5), new AmbientLight(0xffffff, 0.45))
     const key = new DirectionalLight(0xffffff, 1.5)
     key.position.set(20, 45, 30)
-    this.scene.add(key, this.hall)
-
-    this.controls = new OrbitControls(this.camera, this.canvas)
-    this.controls.enabled = false
-    this.controls.maxPolarAngle = Math.PI / 2 - 0.04
-    this.controls.addEventListener('change', this.requestRender)
-
-    this.canvas.addEventListener('pointerdown', this.onPointerDown)
-    this.canvas.addEventListener('pointermove', this.onPointerMove)
-    this.canvas.addEventListener('pointerup', this.onPointerUp)
-    this.canvas.addEventListener('pointercancel', this.onPointerCancel)
-    this.canvas.addEventListener('wheel', this.onWheel, { passive: false })
-    this.resizeObserver = new ResizeObserver(this.resize)
-    this.resizeObserver.observe(container)
-    this.resize()
+    this.scene.add(key)
+    this.resize(surface.width, surface.height)
   }
 
-  setModel(model: VenueModel, config: EventConfiguration) {
-    this.clearHall()
-    this.config = config
-    this.seats = openSeats(model, config)
-    this.seatIndex = new Map(this.seats.map((s, i) => [s.id, i]))
-    const outdoor = OUTDOOR.includes(model.layout.kind)
-    this.scene.background = new Color(outdoor ? 0x8fb4de : 0x0a1226)
-
-    this.buildSeats(model)
-    this.buildPeople()
-    this.buildFocus(model.layout.kind, config)
-    for (const s of model.layout.structures) {
-      const mesh = new Mesh(new BoxGeometry(s.size.x, s.size.y, s.size.z), new MeshLambertMaterial({ color: 0x66738f }))
-      mesh.position.set(s.center.x, s.center.y, s.center.z)
-      mesh.rotation.y = -(s.yaw ?? 0)
-      this.hall.add(mesh)
-    }
-
-    const b = seatBounds(this.seats)
-    const c = config.focus.center
-    const minZ = Math.min(b.minZ, c.z - config.focus.depth)
-    const size = Math.max(b.maxX - b.minX, b.maxZ - minZ) + 30
-    const ground = new Mesh(new PlaneGeometry(size * 2, size * 2), new MeshLambertMaterial({ color: outdoor ? 0x5d7a55 : 0x17213b }))
-    ground.rotation.x = -Math.PI / 2
-    ground.position.set(0, -0.08, (b.maxZ + minZ) / 2)
-    this.hall.add(ground)
-
-    this.controls.target.set((b.minX + b.maxX) / 2, 0, (b.maxZ + minZ) / 2)
-    this.controls.minDistance = 4
-    this.controls.maxDistance = size * 1.8
-    this.setPeopleVisible(this.showPeople)
+  setModel(layout: LayoutId, configuration: string) {
+    const model = getVenueModel(layout)
+    this.load(model, model.layout.configurations.find((c) => c.id === configuration) ?? model.layout.configurations[0])
     this.compileThenRender()
   }
 
-  /** Shader-үүдийг GPU драйверт зэрэг compile хийлгэж, бэлэн болтол хуудсыг гацаахгүй хүлээнэ. */
+  private load(model: VenueModel, config: EventConfiguration) {
+    this.clearHall()
+    this.model = model
+    this.config = config
+    const hall = (this.hall = buildHall(model, config))
+    this.scene.background = new Color(hall.background)
+    this.scene.add(hall.group)
+    this.centre()
+    this.setPeopleVisible(this.showPeople)
+  }
+
+  private centre() {
+    const { bounds: b, minZ } = this.hall!
+    this.target.set((b.minX + b.maxX) / 2, 0, (b.maxZ + minZ) / 2)
+  }
+
+  /** Shader-үүдийг GPU драйверт зэрэг compile хийлгэж, бэлэн болтол хүлээнэ. */
   private compileThenRender() {
-    clearTimeout(this.compileTimer)
+    if (this.compileTimer) clearTimeout(this.compileTimer)
     this.renderer.compile(this.scene, this.camera)
     const poll = () => {
       const programs = (this.renderer.info.programs ?? []) as unknown as { isReady(): boolean }[]
       if (programs.every((p) => p.isReady())) {
-        this.compileTimer = 0
+        this.compileTimer = null
         this.requestRender()
-        this.onReady()
-      } else this.compileTimer = window.setTimeout(poll, 16)
+        this.emit({ type: 'ready' })
+      } else this.compileTimer = setTimeout(poll, 16)
     }
-    this.compileTimer = window.setTimeout(poll, 0)
+    this.compileTimer = setTimeout(poll, 0)
   }
 
-  setSeat(seat: Seat) {
+  setSeat(code: string) {
+    const seat = this.model?.byCode.get(code)
+    if (!seat) return
     this.paint(this.selected, false)
     this.selected = seat
     this.paint(seat, true)
@@ -145,7 +115,6 @@ export class SeatScene {
   setView(view: SceneView) {
     if (view === this.view) return
     this.view = view
-    this.controls.enabled = view === 'overview'
     this.look = { yaw: 0, pitch: 0 }
     this.seatFov = DEFAULT_FOV
     this.setBody(this.selected, view === 'overview')
@@ -154,7 +123,12 @@ export class SeatScene {
 
   setPeopleVisible(visible: boolean) {
     this.showPeople = visible
-    if (this.people) this.people.visible = visible
+    for (const c of this.hall?.chunks ?? []) c.people.visible = visible
+    this.requestRender()
+  }
+
+  setHidden(hidden: boolean) {
+    this.hidden = hidden
     this.requestRender()
   }
 
@@ -164,23 +138,47 @@ export class SeatScene {
       this.look.yaw += yaw
       this.look.pitch = MathUtils.clamp(this.look.pitch + pitch, -1.2, 1.2)
       this.transition = null
-    } else {
-      const offset = this.camera.position.clone().sub(this.controls.target)
-      offset.applyAxisAngle(this.camera.up, -yaw)
-      this.camera.position.copy(this.controls.target).add(offset)
-      this.controls.update()
-    }
+      this.requestRender()
+    } else this.orbit(-yaw, -pitch)
+  }
+
+  drag(dx: number, dy: number) {
+    const angle = this.view === 'seat' ? MathUtils.degToRad(this.camera.fov) : 2 * Math.PI
+    const perPixel = angle / this.surface.height
+    if (this.view === 'seat') this.turn(-dx * perPixel, dy * perPixel)
+    else this.orbit(-dx * perPixel, -dy * perPixel)
+  }
+
+  pan(dx: number, dy: number) {
+    if (this.view === 'seat' || !this.hall) return
+    this.finishTransition()
+    const offset = this.camera.position.clone().sub(this.target)
+    const perPixel = (2 * offset.length() * Math.tan(MathUtils.degToRad(this.camera.fov / 2))) / this.surface.height
+    const back = offset.clone().setY(0).normalize()
+    const right = new Vector3(back.z, 0, -back.x)
+    const limit = this.hall.size / 2
+    this.target.addScaledVector(right, -dx * perPixel).addScaledVector(back, -dy * perPixel).clampScalar(-limit, limit).setY(0)
+    this.camera.position.copy(this.target).add(offset)
+    this.requestRender()
+  }
+
+  private orbit(yaw: number, pitch: number) {
+    if (!this.hall) return
+    this.finishTransition()
+    const offset = new Spherical().setFromVector3(this.camera.position.clone().sub(this.target))
+    offset.theta += yaw
+    offset.phi = MathUtils.clamp(offset.phi + pitch, 0.02, Math.PI / 2 - 0.04)
+    this.camera.position.setFromSpherical(offset).add(this.target)
+    this.camera.lookAt(this.target)
     this.requestRender()
   }
 
   zoom(factor: number) {
-    if (this.view === 'seat') {
-      this.seatFov = MathUtils.clamp(this.seatFov / factor, ...FOV_RANGE)
-    } else {
-      const offset = this.camera.position.clone().sub(this.controls.target).divideScalar(factor)
-      offset.clampLength(this.controls.minDistance, this.controls.maxDistance)
-      this.camera.position.copy(this.controls.target).add(offset)
-      this.controls.update()
+    if (this.view === 'seat') this.seatFov = MathUtils.clamp(this.seatFov / factor, ...FOV_RANGE)
+    else if (this.hall) {
+      this.finishTransition()
+      const offset = this.camera.position.clone().sub(this.target).divideScalar(factor).clampLength(4, this.hall.size * 2.4)
+      this.camera.position.copy(this.target).add(offset)
     }
     this.requestRender()
   }
@@ -188,15 +186,32 @@ export class SeatScene {
   reset() {
     this.look = { yaw: 0, pitch: 0 }
     this.seatFov = DEFAULT_FOV
+    if (this.hall) this.centre()
     this.startTransition()
   }
 
-  /** Сонгосон суудлын харагдацыг зураг болгож буцаана (харьцуулалтад). */
-  snapshot(seat: Seat, width = 480, height = 300): string {
+  tap(x: number, y: number) {
+    const seat = this.view === 'overview' && this.hit(x, y)
+    if (seat) this.emit({ type: 'pick', code: seat.code })
+  }
+
+  private hit(x: number, y: number): Seat | undefined {
+    const raycaster = new Raycaster()
+    raycaster.setFromCamera(new Vector2(x, y), this.camera)
+    let best: { distance: number; seat: Seat } | null = null
+    for (const c of this.hall?.chunks ?? []) {
+      const hit = raycaster.intersectObjects(this.showPeople ? [c.chairs, c.people] : [c.chairs], false)[0]
+      if (hit?.instanceId !== undefined && (!best || hit.distance < best.distance)) best = { distance: hit.distance, seat: c.seats[hit.instanceId] }
+    }
+    return best?.seat
+  }
+
+  /** Өгсөн суудлын харагдацыг зураг болгоно (харьцуулалтад). Дэлгэц дээрх харагдац хэвээр үлдэнэ. */
+  async snapshot(code: string, width: number, height: number): Promise<Blob> {
+    const seat = this.model!.byCode.get(code)!
     const { position, quaternion, fov, aspect } = this.camera
     const saved = { position: position.clone(), quaternion: quaternion.clone(), fov, aspect }
     const ratio = this.renderer.getPixelRatio()
-    const size = this.renderer.getSize(new Vector2())
 
     this.setBody(this.selected, true)
     this.setBody(seat, false)
@@ -205,8 +220,12 @@ export class SeatScene {
     this.camera.updateProjectionMatrix()
     this.renderer.setPixelRatio(1)
     this.renderer.setSize(width, height, false)
-    this.renderer.render(this.scene, this.camera)
-    const image = this.canvas.toDataURL('image/jpeg', 0.82)
+    this.draw()
+    const { canvas } = this.surface
+    const image =
+      'convertToBlob' in canvas
+        ? canvas.convertToBlob({ type: 'image/jpeg', quality: 0.82 })
+        : new Promise<Blob>((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Зураг үүссэнгүй'))), 'image/jpeg', 0.82))
 
     this.setBody(seat, true)
     this.setBody(this.selected, this.view === 'overview')
@@ -216,178 +235,104 @@ export class SeatScene {
     this.camera.aspect = saved.aspect
     this.camera.updateProjectionMatrix()
     this.renderer.setPixelRatio(ratio)
-    this.renderer.setSize(size.x, size.y, false)
-    this.renderer.render(this.scene, this.camera)
+    this.renderer.setSize(this.surface.width, this.surface.height, false)
+    this.draw()
     return image
   }
 
+  /** Өгсөн тооны суудалтай туршилтын арена дээр хурд хэмжинэ (scripts/benchmark.mjs). */
+  async benchmark(seats: number, frames: number): Promise<BenchmarkResult> {
+    const { benchmarkModel } = await import('../engine/benchmark')
+    const model = benchmarkModel(seats)
+    const gl = this.renderer.getContext()
+    const pixel = new Uint8Array(4)
+    const timed = (work: () => void) => {
+      const start = performance.now()
+      work()
+      return performance.now() - start
+    }
+    const render = () => {
+      this.draw()
+      // GPU ажлаа дуустал хүлээнэ. Эс бөгөөс зөвхөн команд илгээх хугацаа гарна.
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel)
+    }
+    const buildMs = timed(() => this.load(model, model.layout.configurations[0]))
+    const seat = model.seats[Math.floor(model.seats.length / 3)]
+    const overview = this.overviewPose()
+    this.applyPose(overview, DEFAULT_FOV)
+    const firstFrameMs = timed(render)
+    const times: number[] = []
+    for (let i = 0; i < frames; i++) {
+      // Нэг кадр тойм (хамгийн хүнд), нэг кадр суудлаас.
+      const angle = (i / frames) * Math.PI * 2
+      if (i % 2) this.applyPose(this.seatPose(seat, { yaw: Math.sin(angle) * 0.6, pitch: 0 }), DEFAULT_FOV)
+      else {
+        const position = overview.position.clone().sub(overview.target).applyAxisAngle(this.camera.up, angle).add(overview.target)
+        this.applyPose({ position, target: overview.target }, DEFAULT_FOV)
+      }
+      times.push(timed(render))
+    }
+    this.applyPose(overview, DEFAULT_FOV)
+    render()
+    const { calls, triangles } = this.renderer.info.render
+    const tapMs = timed(() => this.hit(0.2, -0.2))
+    times.sort((a, b) => a - b)
+    let gpuBytes = 0
+    this.hall!.group.traverse((o) => {
+      if (o instanceof InstancedMesh) gpuBytes += o.instanceMatrix.array.byteLength + (o.instanceColor?.array.byteLength ?? 0)
+    })
+    const debug = gl.getExtension('WEBGL_debug_renderer_info')
+    return {
+      seats: model.seats.length, buildMs, firstFrameMs, tapMs, drawCalls: calls, triangles, gpuBytes,
+      frameMs: { median: times[Math.floor(frames / 2)], p95: times[Math.floor(frames * 0.95)] },
+      gpu: String(gl.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER)),
+    }
+  }
+
+  resize(width: number, height: number) {
+    this.surface.width = width
+    this.surface.height = height
+    this.renderer.setSize(width, height, false)
+    this.camera.aspect = width / height
+    this.camera.updateProjectionMatrix()
+    this.requestRender()
+  }
+
   dispose() {
+    this.disposed = true
     cancelAnimationFrame(this.frame)
-    clearTimeout(this.compileTimer)
-    this.resizeObserver.disconnect()
-    this.controls.dispose()
+    if (this.compileTimer) clearTimeout(this.compileTimer)
+    clearTimeout(this.settleTimer)
     this.clearHall()
     this.renderer.dispose()
-    this.canvas.remove()
-  }
-
-  // ---------- Геометр ----------
-
-  private buildSeats(model: VenueModel) {
-    const base = new BoxGeometry(0.46, 0.1, 0.44).translate(0, 0.43, 0)
-    const back = new BoxGeometry(0.46, 0.5, 0.07).translate(0, 0.7, 0.22)
-    const chair = mergeGeometries([base, back])
-    base.dispose()
-    back.dispose()
-    const chairs = new InstancedMesh(chair, new MeshLambertMaterial(), this.seats.length)
-    const steps = new InstancedMesh(new BoxGeometry(1, 0.3, 1), new MeshLambertMaterial({ color: 0x3a4867 }), this.seats.length)
-    const pitch = new Map(
-      model.layout.sections.map((s) => [s.id, s.shape.type === 'tables' ? { x: 0.6, z: 0.6 } : { x: s.shape.seatPitch + 0.06, z: s.shape.rowPitch }]),
-    )
-    const dummy = new Object3D()
-    const color = new Color()
-    this.seats.forEach((seat, i) => {
-      dummy.position.set(seat.position.x, seat.position.y, seat.position.z)
-      dummy.rotation.set(0, -seat.yaw, 0)
-      dummy.scale.setScalar(1)
-      dummy.updateMatrix()
-      chairs.setMatrixAt(i, dummy.matrix)
-      chairs.setColorAt(i, color.set(SEAT_COLORS[seat.category]))
-      const p = pitch.get(seat.section)!
-      dummy.position.y -= 0.15
-      dummy.scale.set(p.x, 1, p.z)
-      dummy.updateMatrix()
-      steps.setMatrixAt(i, dummy.matrix)
-    })
-    this.chairs = chairs
-    this.hall.add(chairs, steps)
-
-    for (const s of model.layout.sections) {
-      if (s.shape.type !== 'tables') continue
-      const top = new SphereGeometry(0.85, 20, 8).scale(1, 0.05, 1)
-      for (const t of s.shape.tables) {
-        const mesh = new Mesh(top, new MeshLambertMaterial({ color: 0xe9edf6 }))
-        mesh.position.set(t.x, 0.74, t.z)
-        this.hall.add(mesh)
-      }
-    }
-  }
-
-  /** Үзэгчдийн дүрс нь view.ts дахь халхлалтын загвартай ижил хэмжээтэй. */
-  private buildPeople() {
-    const head = new SphereGeometry(HEAD_RADIUS, 14, 10)
-    const body = new SphereGeometry(SHOULDER_RADIUS, 14, 10).translate(0, -SHOULDER_DROP, 0)
-    const geometry = mergeGeometries([head, body])
-    head.dispose()
-    body.dispose()
-    const people = new InstancedMesh(geometry, new MeshLambertMaterial(), this.seats.length)
-    const matrix = new Matrix4()
-    const color = new Color()
-    const tones = [0x2c3550, 0x3b3140, 0x27404a, 0x4a3a33, 0x343d63]
-    this.seats.forEach((seat, i) => {
-      people.setMatrixAt(i, matrix.makeTranslation(seat.eye.x, seat.eye.y, seat.eye.z))
-      people.setColorAt(i, color.set(tones[(seat.row * 7 + seat.number * 3) % tones.length]))
-    })
-    this.people = people
-    this.hall.add(people)
-  }
-
-  private buildFocus(kind: LayoutKind, { focus, focusLabel }: EventConfiguration) {
-    const group = new Group()
-    group.position.set(focus.center.x, 0, focus.center.z)
-    group.rotation.y = -(focus.yaw ?? 0)
-    const texture = new CanvasTexture(drawFocusTexture(kind, focus, focusLabel))
-    texture.colorSpace = SRGBColorSpace
-    texture.anisotropy = 4
-    const surface = new MeshBasicMaterial({ map: texture, side: DoubleSide })
-    const person = this.performerGeometry()
-    const addPerformer = (x: number, y: number, z: number, color: number) => {
-      const mesh = new Mesh(person, new MeshLambertMaterial({ color }))
-      mesh.position.set(x, y, z)
-      group.add(mesh)
-    }
-
-    if (focus.type === 'field') {
-      const top = focus.center.y
-      if (top > 0) {
-        const deck = new Mesh(new BoxGeometry(focus.width, top, focus.depth), new MeshLambertMaterial({ color: 0x394a72 }))
-        deck.position.y = top / 2 - 0.02
-        group.add(deck)
-      }
-      const plane = new Mesh(new PlaneGeometry(focus.width, focus.depth), surface)
-      plane.rotation.x = -Math.PI / 2
-      plane.position.y = top + 0.01
-      group.add(plane)
-      const spread = top > 0 ? [[-1, 0], [1, 0.6], [0.2, -1]] : [[-0.22, -0.3], [0.2, -0.18], [-0.1, 0.02], [0.27, 0.12], [-0.28, 0.25], [0.08, 0.34]]
-      spread.forEach(([u, v], i) => {
-        const [x, z] = top > 0 ? [u, v] : [u * focus.width, v * focus.depth]
-        addPerformer(x, top, z, i % 2 ? 0xf4f6fb : 0xff7a2f)
-      })
-    } else {
-      const base = focus.center.y - focus.height / 2
-      const isScreen = focus.depth < 1
-      const panel = new Mesh(new PlaneGeometry(focus.width, focus.height), surface)
-      panel.position.set(0, focus.center.y, isScreen ? 0 : -focus.depth + 0.1)
-      group.add(panel)
-      if (!isScreen) {
-        const deck = new Mesh(new BoxGeometry(focus.width + 1.5, base, focus.depth), new MeshLambertMaterial({ color: 0x57678d }))
-        deck.position.set(0, base / 2, -focus.depth / 2)
-        group.add(deck)
-        for (const side of [-1, 1]) {
-          const wing = new Mesh(new BoxGeometry(0.5, focus.height, focus.depth), new MeshLambertMaterial({ color: 0x7a3030 }))
-          wing.position.set(side * (focus.width / 2 + 0.5), focus.center.y, -focus.depth / 2)
-          group.add(wing)
-        }
-        for (const [i, u] of [-0.28, -0.1, 0.1, 0.28].entries()) addPerformer(u * focus.width, base, -focus.depth * 0.4, i % 2 ? 0xf4f6fb : 0xff7a2f)
-      }
-    }
-    this.hall.add(group)
-  }
-
-  /** 1.75 м өндөр дүрс: хэрэглэгчид зайны масштаб мэдрүүлнэ. */
-  private performerGeometry(): BufferGeometry {
-    const parts = [
-      new SphereGeometry(0.12, 12, 10).translate(0, 1.63, 0),
-      new SphereGeometry(0.25, 12, 10).scale(0.95, 1.45, 0.6).translate(0, 1.15, 0),
-      new BoxGeometry(0.15, 0.85, 0.17).translate(-0.1, 0.43, 0),
-      new BoxGeometry(0.15, 0.85, 0.17).translate(0.1, 0.43, 0),
-    ]
-    const merged = mergeGeometries(parts)
-    parts.forEach((p) => p.dispose())
-    return merged
+    // Хөтөч цөөн WebGL context зөвшөөрдөг: garbage collector-ыг хүлээхгүй шууд чөлөөлнө.
+    this.renderer.forceContextLoss()
   }
 
   private clearHall() {
-    this.hall.traverse((o) => {
-      if (!(o instanceof Mesh)) return
-      o.geometry.dispose()
-      const material = o.material as MeshLambertMaterial | MeshBasicMaterial
-      material.map?.dispose()
-      material.dispose()
-      if (o instanceof InstancedMesh) o.dispose()
-    })
-    this.hall.clear()
-    this.chairs = this.people = null
+    if (this.hall) {
+      this.scene.remove(this.hall.group)
+      this.hall.dispose()
+    }
+    this.hall = null
     this.selected = null
   }
 
   private paint(seat: Seat | null, active: boolean) {
-    const i = seat ? this.seatIndex.get(seat.id) : undefined
-    if (i === undefined || !seat) return
-    if (this.chairs) {
-      this.chairs.setColorAt(i, new Color(active ? SELECTED : SEAT_COLORS[seat.category]))
-      if (this.chairs.instanceColor) this.chairs.instanceColor.needsUpdate = true
-    }
+    const slot = seat && this.hall?.slots.get(seat.id)
+    if (!slot) return
+    slot.chunk.chairs.setColorAt(slot.index, new Color(active ? SELECTED : SEAT_COLORS[seat.category]))
+    slot.chunk.chairs.instanceColor!.needsUpdate = true
     // Суудлаас харах үед өөрийн биеийг нууна.
     this.setBody(seat, !active || this.view === 'overview')
   }
 
   private setBody(seat: Seat | null, visible: boolean) {
-    const i = seat ? this.seatIndex.get(seat.id) : undefined
-    if (!this.people || !seat || i === undefined) return
+    const slot = seat && this.hall?.slots.get(seat.id)
+    if (!slot) return
     const scale = visible ? 1 : 0
-    this.people.setMatrixAt(i, new Matrix4().makeScale(scale, scale, scale).setPosition(seat.eye.x, seat.eye.y, seat.eye.z))
-    this.people.instanceMatrix.needsUpdate = true
+    slot.chunk.people.setMatrixAt(slot.index, new Matrix4().makeScale(scale, scale, scale).setPosition(seat.eye.x, seat.eye.y, seat.eye.z))
+    slot.chunk.people.instanceMatrix.needsUpdate = true
   }
 
   // ---------- Камер ----------
@@ -403,12 +348,13 @@ export class SeatScene {
   }
 
   private overviewPose() {
-    const target = this.controls.target.clone()
-    const b = seatBounds(this.seats)
-    const span = Math.max(b.maxX - b.minX, b.maxZ - target.z + 10)
-    // Нарийн дэлгэцэд танхим бүтэн багтахаар зайг нэмнэ.
-    const reach = span * Math.max(0.75, 1.05 / this.camera.aspect)
-    return { position: new Vector3(target.x + reach * 0.25, reach * 0.85 + b.maxY, target.z + reach), target }
+    const target = this.target.clone()
+    const b = this.hall!.bounds
+    // Танхимыг хүрээлсэн бөмбөрцөг дэлгэцийн нарийн талд багтах зай.
+    const radius = Math.hypot(b.maxX - b.minX, b.maxZ - this.hall!.minZ) / 2
+    const half = MathUtils.degToRad(DEFAULT_FOV / 2)
+    const distance = (radius / Math.sin(Math.atan(Math.tan(half) * Math.min(1, this.camera.aspect)))) * 0.76
+    return { position: target.clone().add(new Vector3(0.2, 0.75, 0.8).normalize().multiplyScalar(distance)), target }
   }
 
   private applyPose({ position, target }: { position: Vector3; target: Vector3 }, fov: number) {
@@ -418,16 +364,25 @@ export class SeatScene {
     this.camera.updateProjectionMatrix()
   }
 
+  private applyCurrentPose() {
+    if (this.view === 'seat') this.applyPose(this.seatPose(this.selected!, this.look), this.seatFov)
+    else this.applyPose(this.overviewPose(), DEFAULT_FOV)
+  }
+
   private startTransition() {
     if (!this.selected) return
-    this.controls.enabled = false
     this.transition = {
       from: this.camera.position.clone(),
       fromQ: this.camera.quaternion.clone(),
       fromFov: this.camera.fov,
-      start: this.reducedMotion ? -Infinity : performance.now(),
+      start: this.surface.reducedMotion ? -Infinity : performance.now(),
     }
     this.requestRender()
+  }
+
+  private finishTransition() {
+    if (this.transition) this.applyCurrentPose()
+    this.transition = null
   }
 
   private updateCamera(now: number) {
@@ -435,96 +390,66 @@ export class SeatScene {
       const { from, fromQ, fromFov, start } = this.transition
       const t = Math.min(1, (now - start) / TRANSITION_MS)
       const eased = 1 - (1 - t) ** 3
-      if (this.view === 'seat') this.applyPose(this.seatPose(this.selected!, this.look), this.seatFov)
-      else this.applyPose(this.overviewPose(), 50)
+      this.applyCurrentPose()
       if (t < 1) {
         this.camera.position.lerpVectors(from, this.camera.position.clone(), eased)
         this.camera.quaternion.slerpQuaternions(fromQ, this.camera.quaternion.clone(), eased)
         this.camera.fov = MathUtils.lerp(fromFov, this.camera.fov, eased)
         this.camera.updateProjectionMatrix()
         this.requestRender()
-      } else {
-        this.transition = null
-        this.controls.enabled = this.view === 'overview'
-        if (this.controls.enabled) this.controls.update()
-      }
-    } else if (this.view === 'seat' && this.selected) {
-      this.applyPose(this.seatPose(this.selected, this.look), this.seatFov)
-    }
+      } else this.transition = null
+    } else if (this.view === 'seat' && this.selected) this.applyCurrentPose()
   }
 
-  private requestRender = () => {
-    if (this.frame || this.compileTimer) return
-    this.frame = requestAnimationFrame((now) => {
+  // ---------- Зурах ----------
+
+  private ratio = () => this.surface.ratio * QUALITY[this.quality]
+
+  private draw() {
+    const eye = this.camera.position
+    const coarse = 1 + this.quality // удаан төхөөрөмжид хөдлөх үед хялбар дүрс рүү эрт шилжинэ
+    for (const c of this.hall?.chunks ?? []) this.hall!.setDetail(c, Math.max(0, eye.distanceTo(c.sphere.center) - c.sphere.radius) * coarse)
+    this.renderer.render(this.scene, this.camera)
+  }
+
+  private requestRender() {
+    if (this.frame || this.compileTimer || this.hidden || !this.hall) return
+    this.frame = requestAnimationFrame(() => {
       this.frame = 0
-      if (!this.config || !this.container.clientWidth) return
+      if (!this.hall) return
+      const now = performance.now() // Worker-ийн rAF өөр цаг өгч болох тул нэг л цаг ашиглана
+      this.adaptQuality(now)
       this.updateCamera(now)
-      this.renderer.render(this.scene, this.camera)
+      this.draw()
     })
   }
 
-  private resize = () => {
-    const { clientWidth: w, clientHeight: h } = this.container
-    if (!w || !h) return
-    this.renderer.setSize(w, h, false)
-    this.camera.aspect = w / h
-    this.camera.updateProjectionMatrix()
-    this.requestRender()
-  }
-
-  // ---------- Оролт ----------
-
-  private onPointerDown = (e: PointerEvent) => {
-    this.pointers.set(e.pointerId, new Vector2(e.clientX, e.clientY))
-    this.moved = 0
-    this.pinch = 0
-    if (this.view === 'seat') this.canvas.setPointerCapture(e.pointerId)
-  }
-
-  private onPointerMove = (e: PointerEvent) => {
-    const last = this.pointers.get(e.pointerId)
-    if (!last) return
-    const dx = e.clientX - last.x
-    const dy = e.clientY - last.y
-    last.set(e.clientX, e.clientY)
-    this.moved += Math.abs(dx) + Math.abs(dy)
-    if (this.view !== 'seat') return
-    if (this.pointers.size === 2) {
-      const [a, b] = [...this.pointers.values()]
-      const gap = a.distanceTo(b)
-      if (this.pinch) this.zoom(gap / this.pinch)
-      this.pinch = gap
-    } else {
-      const perPixel = MathUtils.degToRad(this.camera.fov) / this.container.clientHeight
-      this.turn(-dx * perPixel, dy * perPixel)
+  private adaptQuality(now: number) {
+    const gap = now - this.lastFrame
+    this.lastFrame = now
+    clearTimeout(this.settleTimer)
+    // Дараалсан кадр л хурдыг илтгэнэ: хооронд нь амарсан бол хэмжихгүй.
+    if (gap < 400) {
+      this.frameTime = this.frameTime * 0.7 + gap * 0.3
+      const next = this.frameTime > SLOW_FRAME_MS ? this.quality + 1 : this.frameTime < FAST_FRAME_MS ? this.quality - 1 : this.quality
+      if (next !== this.quality && QUALITY[next] !== undefined) {
+        this.quality = next
+        this.frameTime = 24
+        this.renderer.setPixelRatio(this.ratio())
+      }
     }
-  }
-
-  private onPointerUp = (e: PointerEvent) => {
-    const wasTap = this.moved < 6 && this.pointers.size === 1
-    this.pointers.delete(e.pointerId)
-    this.pinch = 0
-    if (wasTap && this.view === 'overview') this.pick(e)
-  }
-
-  private onPointerCancel = (e: PointerEvent) => {
-    this.pointers.delete(e.pointerId)
-    this.pinch = 0
-  }
-
-  private onWheel = (e: WheelEvent) => {
-    if (this.view !== 'seat') return
-    e.preventDefault()
-    this.zoom(Math.exp(-e.deltaY * 0.0012))
-  }
-
-  private pick(e: PointerEvent) {
-    const r = this.canvas.getBoundingClientRect()
-    const pointer = new Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
-    const raycaster = new Raycaster()
-    raycaster.setFromCamera(pointer, this.camera)
-    const targets = [this.chairs, this.showPeople ? this.people : null].filter((m) => m !== null)
-    const hit = raycaster.intersectObjects(targets, false)[0]
-    if (hit?.instanceId !== undefined) this.onPick(this.seats[hit.instanceId])
+    if (this.quality === 0) return
+    this.settleTimer = setTimeout(() => {
+      const level = this.quality
+      this.quality = 0
+      this.renderer.setPixelRatio(this.ratio())
+      this.draw()
+      this.quality = level
+      this.restoreRatio = true
+    }, SETTLE_MS)
+    if (this.restoreRatio) {
+      this.restoreRatio = false
+      this.renderer.setPixelRatio(this.ratio())
+    }
   }
 }

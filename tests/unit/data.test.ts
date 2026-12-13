@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { legacy } from '../../data/curation.mjs'
-import { districts, filterVenues, getVenue, regions, sources, venues } from '../../src/data/venues'
+import { categories, sources } from '../../src/data/labels'
+import { districts, filterVenues, getVenue, regions, venues } from '../../src/data/venues'
 import { collections, dataSource, provenance, ticketProvider, venue } from '../../src/domain/schema'
 import { isLayoutId } from '../../src/engine/layouts'
 import { bookingLinks, ticketProviders } from '../../src/integrations/tickets/registry'
@@ -30,6 +31,24 @@ describe('газрын өгөгдөл', () => {
   it('байгууллага батлаагүй мэдээллийг VERIFIED гэж тэмдэглээгүй', () => {
     expect(JSON.stringify(venues)).not.toContain('"VERIFIED"')
   })
+  it('нийтлэгдсэн 500+ газар, ангилал бүр дүүрэн, координат Монголын дотор', () => {
+    expect(venues.length).toBeGreaterThanOrEqual(500)
+    for (const c of categories) expect(venues.some((v) => v.category === c), c).toBe(true)
+    for (const v of venues) {
+      if (!v.location) continue
+      const { lat, lng } = v.location.value
+      expect(lat > 41.5 && lat < 52.2 && lng > 87.7 && lng < 120, v.id).toBe(true)
+    }
+  })
+  it('нэгтгэгдсэн газрын хуучин холбоос ажиллана', () => {
+    expect(getVenue('bayankhongoriin-tuukh-ugsaatnii-muzei')?.id).toBe('bayankhongor-muzei')
+  })
+  it('төрөл, сум, 3D загвараар шүүнэ', () => {
+    expect(filterVenues({ hall: '1' }).every((v) => v.layoutId)).toBe(true)
+    expect(filterVenues({ type: 'cinema' }).every((v) => v.types.includes('cinema'))).toBe(true)
+    const withSoum = venues.find((v) => v.soum)!
+    expect(filterVenues({ region: withSoum.region, soum: withSoum.soum }).length).toBeGreaterThan(0)
+  })
   it('эх сурвалжууд schema-д нийцнэ', () => {
     for (const [id, s] of Object.entries(sources)) expect(dataSource.safeParse({ id, ...s }).error).toBeUndefined()
   })
@@ -54,7 +73,10 @@ describe('хайлт, шүүлт', () => {
 })
 
 describe('schema', () => {
-  it('22 entity бүгд тодорхойлогдсон', () => expect(Object.keys(collections)).toHaveLength(22))
+  it('Phase 1-ийн 22, Phase 2-ын 5 entity бүгд тодорхойлогдсон', () => {
+    expect(Object.keys(collections)).toHaveLength(27)
+    expect(Object.keys(collections)).toEqual(expect.arrayContaining(['buildings', 'halls', 'venueImages', 'changeRequests', 'organizationClaims']))
+  })
   it('нягталсан баримт огноогүй байж болохгүй', () => {
     expect(provenance.safeParse({ source: 'osm', status: 'SOURCED', checkedAt: null }).success).toBe(false)
     expect(provenance.safeParse({ source: 'osm', status: 'UNVERIFIED', checkedAt: null }).success).toBe(true)
